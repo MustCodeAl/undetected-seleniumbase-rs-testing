@@ -1,0 +1,22 @@
+use seleniumbase_rs::testing::{rstest, sb_cdp, SbCdp};
+use seleniumbase_rs::{tokio, Result};
+
+#[rstest]
+#[tokio::test]
+async fn test_sannysoft(sb_cdp: SbCdp) -> Result<()> {
+    sb_cdp.run(async |page| {
+        page.goto("https://bot.sannysoft.com").await?;
+        // Verify that webdriver attribute test passes
+        page.locator("#webdriver-result")
+            .expect()
+            .to_contain_text("missing")
+            .await?;
+        // Verify Chrome runtime test passes
+        page.locator("#chrome-result")
+            .expect()
+            .to_contain_text("present")
+            .await?;
+        Ok(())
+    })
+    .await
+}
