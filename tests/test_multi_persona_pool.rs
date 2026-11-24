@@ -1,9 +1,9 @@
 //! Unique test for seleniumbase-rs: Concurrent isolated personas with distinct fingerprints in a shared pool.
 
-use std::sync::Arc;
 use seleniumbase_rs::evasion::Fingerprint;
 use seleniumbase_rs::sb_cdp::{BrowserPool, ContextOptions, LaunchOptions, PoolOptions};
-use seleniumbase_rs::{tokio, Result};
+use seleniumbase_rs::{Result, tokio};
+use std::sync::Arc;
 
 #[tokio::test]
 async fn test_multi_persona_pool() -> Result<()> {

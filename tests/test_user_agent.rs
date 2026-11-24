@@ -2,8 +2,8 @@
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
 //! without a window. A comment marks each statement it could not convert.
 
-use seleniumbase_rs::testing::{rstest, sb, Sb};
-use seleniumbase_rs::{tokio, Result};
+use seleniumbase_rs::testing::{Sb, rstest, sb};
+use seleniumbase_rs::{Result, tokio};
 
 #[rstest]
 #[tokio::test]

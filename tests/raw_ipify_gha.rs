@@ -2,8 +2,8 @@
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
 //! without a window. A comment marks each statement it could not convert.
 
-use seleniumbase_rs::testing::{rstest, sb, sb_cdp, Sb, SbCdp};
-use seleniumbase_rs::{tokio, Result};
+use seleniumbase_rs::testing::{Sb, SbCdp, rstest, sb, sb_cdp};
+use seleniumbase_rs::{Result, tokio};
 
 // TODO(source line 10): this statement outside a test is not converted
 // TODO(source line 16): this statement outside a test is not converted
@@ -16,8 +16,7 @@ async fn raw_ipify_gha_1(sb: Sb) -> Result<()> {
         // Regular Mode (no proxy)
         sb.open("https://api.ipify.org").await?;
         println!("Full IP from ipify:");
-        // TODO(source line 8): SeleniumBase method 'get_page_source' needs manual migration
-        //     print(sb.get_page_source())
+        println!("{}", sb.page_source().await?);
         Ok(())
     })
     .await
@@ -34,8 +33,7 @@ async fn raw_ipify_gha_2(sb: Sb) -> Result<()> {
         // Regular Mode with proxy from GitHub Secrets
         sb.open("https://api.ipify.org").await?;
         println!("Full IP from ipify:");
-        // TODO(source line 25): SeleniumBase method 'get_page_source' needs manual migration
-        //     print(sb.get_page_source())
+        println!("{}", sb.page_source().await?);
         Ok(())
     })
     .await
@@ -54,8 +52,7 @@ async fn raw_ipify_gha_3(sb_cdp: SbCdp) -> Result<()> {
             // CDP Mode with proxy from GitHub Secrets
             page.goto("https://api.ipify.org").await?;
             println!("Full IP from ipify:");
-            // TODO(source line 31): SeleniumBase CDP method 'get_page_source' needs manual migration
-            //     print(sb.get_page_source())
+            println!("{}", page.content().await?);
             Ok(())
         })
         .await

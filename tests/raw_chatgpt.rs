@@ -1,10 +1,10 @@
 //! Converted from Python by `sbrs import-python`. Run it with `cargo test --test raw_chatgpt`
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
-//! without a window. A comment marks each statement it could not convert.
+//! without a window.
 
-use seleniumbase_rs::sb_cdp::{State};
-use seleniumbase_rs::testing::{rstest, sb_cdp, SbCdp};
-use seleniumbase_rs::{tokio, Result};
+use seleniumbase_rs::sb_cdp::State;
+use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
+use seleniumbase_rs::{Result, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -16,27 +16,28 @@ async fn raw_chatgpt(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
             let close_1 = "button[aria-label=\"Close dialog\"]";
             let close_2 = "button[data-testid=\"close-button\"]";
-            // TODO(source line 10): SeleniumBase CDP method 'click_if_visible' needs manual migration
-            //     sb.click_if_visible("%s, %s" % (close_1, close_2))
+            page.locator(close_1).click_if_visible().await?;
+            page.locator(close_2).click_if_visible().await?;
             let query = "Compare Playwright to SeleniumBase in under 178 words";
-            page.locator("#prompt-textarea, #mobile-composer-prompt").send_keys(query).await?;
-            page.locator("button[data-testid=\"send-button\"], button[aria-label*=\"Send\"]").click().await?;
-            println!("{}", format!("*** Input for ChatGPT: ***\n\"{}\"", query));
+            page.locator("#prompt-textarea, #mobile-composer-prompt")
+                .send_keys(query)
+                .await?;
+            page.locator("button[data-testid=\"send-button\"], button[aria-label*=\"Send\"]")
+                .click()
+                .await?;
+            println!("*** Input for ChatGPT: ***\n\"{query}\"");
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
-            // TODO(source line 16): this `with` block is not translated: its body follows without the context manager
-            //     with suppress(Exception):
-            // The "Stop" button disappears when ChatGPT is done typing a response
-            page.locator("button[data-testid=\"stop-button\"]").wait_for(State::Hidden).await?;
-            let chat = page.locator("[data-message-author-role=\"assistant\"] .markdown, [data-assistant-markdown]");
-            // TODO(source line 25): SeleniumBase CDP method 'get_beautiful_soup' needs manual migration
-            //     soup = sb.get_beautiful_soup(chat.get_html()).text.strip()
-            // TODO(source line 26): `soup.replace()` is not translated
-            //     soup = soup.replace("\n\n\n", "\n\n")
-            // TODO(source line 27): 'soup' is not defined because its assignment was not converted
-            //     print("*** Response from ChatGPT: ***\n%s" % soup)
+            let _ = page
+                .locator("button[data-testid=\"stop-button\"]")
+                .wait_for(State::Hidden)
+                .await;
+            let chat = page.locator(
+                "[data-message-author-role=\"assistant\"] .markdown, [data-assistant-markdown]",
+            );
+            let soup = chat.text().await?.trim().replace("\n\n\n", "\n\n");
+            println!("*** Response from ChatGPT: ***\n{soup}");
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
-            // TODO(source line 29): SeleniumBase CDP method 'save_screenshot_to_logs' needs manual migration
-            //     sb.save_screenshot_to_logs()
+            page.screenshot().await?;
             Ok(())
         })
         .await

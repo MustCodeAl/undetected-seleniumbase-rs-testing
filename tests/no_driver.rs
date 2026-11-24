@@ -1,18 +1,18 @@
 //! Converted from Python by `sbrs import-python`. Run it with `cargo test --test no_driver`
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
-//! without a window. A comment marks each statement it could not convert.
+//! without a window.
 
-use seleniumbase_rs::testing::{rstest, sb, Sb};
-use seleniumbase_rs::{tokio, Result};
-
-// TODO(source line 7): the function 'main' needs manual migration
+use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
+use seleniumbase_rs::{Result, tokio};
 
 #[rstest]
 #[tokio::test]
-async fn no_driver(sb: Sb) -> Result<()> {
-    sb.run(async |sb| {
-        // TODO: no test was found in this file
-        Ok(())
-    })
-    .await
+async fn no_driver(sb_cdp: SbCdp) -> Result<()> {
+    sb_cdp
+        .run(async |page| {
+            page.goto("https://example.com").await?;
+            println!("{}", page.title().await?);
+            Ok(())
+        })
+        .await
 }

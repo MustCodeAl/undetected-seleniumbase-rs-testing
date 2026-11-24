@@ -1,7 +1,7 @@
 //! Part of the UC presentation
 
-use seleniumbase_rs::testing::{rstest, sb, Sb};
-use seleniumbase_rs::{tokio, Result};
+use seleniumbase_rs::testing::{Sb, rstest, sb};
+use seleniumbase_rs::{Result, tokio};
 
 // TODO(source line 8): test 'test_multi_threaded': the cases are not a list written out
 

@@ -18,7 +18,7 @@ cache:
 
 test:undetected:
   stage: test
-  image: rust:1.80-bookworm
+  image: rust:1.100-bookworm
   before_script:
     - apt-get update -qq
     - apt-get install -y -qq wget curl gnupg xvfb libxi6 libgconf-2-4 libnss3 libasound2 libgbm1

@@ -2,8 +2,8 @@
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
 //! without a window. A comment marks each statement it could not convert.
 
-use seleniumbase_rs::testing::{rstest, sb_cdp, SbCdp};
-use seleniumbase_rs::{tokio, Result};
+use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
+use seleniumbase_rs::{Result, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -13,13 +13,16 @@ async fn raw_footlocker(sb_cdp: SbCdp) -> Result<()> {
             // SB(uc=True, test=True, locale="en", ad_block=True): the browser settings come from the SB_* variables and the settings file
             page.goto("https://www.footlocker.com/").await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
-            // TODO(source line 7): SeleniumBase CDP method 'click_if_visible' needs manual migration
-            //     sb.click_if_visible('button[id*="Agree"]')
+            page.locator("button[id*=\"Agree\"]")
+                .click_if_visible()
+                .await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(1.5)).await;
             page.locator("input[name=\"query\"]").click().await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(1.5)).await;
             let search = "Nike Shoes";
-            page.locator("input[name=\"query\"]").send_keys(search).await?;
+            page.locator("input[name=\"query\"]")
+                .send_keys(search)
+                .await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
             page.locator("ul[id*=\"typeahead\"] li div").click().await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.5)).await;
@@ -33,8 +36,7 @@ async fn raw_footlocker(sb_cdp: SbCdp) -> Result<()> {
                 println!("{}", format!("* {}", text));
             }
             tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
-            // TODO(source line 23): SeleniumBase CDP method 'save_screenshot_to_logs' needs manual migration
-            //     sb.save_screenshot_to_logs()
+            page.screenshot().await?;
             Ok(())
         })
         .await

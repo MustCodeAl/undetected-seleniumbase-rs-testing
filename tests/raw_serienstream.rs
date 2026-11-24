@@ -2,8 +2,8 @@
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
 //! without a window. A comment marks each statement it could not convert.
 
-use seleniumbase_rs::testing::{rstest, sb_cdp, SbCdp};
-use seleniumbase_rs::{tokio, Result};
+use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
+use seleniumbase_rs::{Result, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -13,11 +13,9 @@ async fn raw_serienstream(sb_cdp: SbCdp) -> Result<()> {
             let url = "https://serienstream.to/serie/24/staffel-1/episode-1";
             page.goto(url).await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(4.0)).await;
-            // TODO(source line 7): SeleniumBase CDP method 'solve_captcha' needs manual migration
-            //     sb.solve_captcha()
+            page.solve_captcha().await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
-            // TODO(source line 9): SeleniumBase CDP method 'save_screenshot_to_logs' needs manual migration
-            //     sb.save_screenshot_to_logs()
+            page.screenshot().await?;
             Ok(())
         })
         .await
