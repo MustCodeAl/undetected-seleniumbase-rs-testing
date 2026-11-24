@@ -31,7 +31,7 @@ async fn raw_homedepot(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.8)).await;
             println!("{}", format!("*** Home Depot Search for \"{}\":", search));
             println!("{}", format!("    (Results must contain \"{}\".)", required_text));
-            let unique_item_text = Vec::new();
+            let mut unique_item_text: Vec<String> = Vec::new();
             let product_pod = "div[data-testid=\"product-pod\"]";
             page.locator(product_pod).wait_for(State::Visible).await?;
             // TODO(source line 26): SeleniumBase CDP method 'get_beautiful_soup' needs manual migration

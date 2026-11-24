@@ -34,7 +34,7 @@ async fn raw_nordstrom_sync(sb_cdp: SbCdp) -> Result<()> {
                     tokio::time::sleep(std::time::Duration::from_secs_f64(0.14)).await;
                 }
                 println!("{}", format!("*** Nordstrom Search for \"{}\":", search));
-                let unique_item_text = Vec::new();
+                let mut unique_item_text: Vec<String> = Vec::new();
                 let items = page.locator("article").all_waiting().await?;
                 for item in &items {
                     // TODO(source line 25): the element method `.querySelector()` is not translated

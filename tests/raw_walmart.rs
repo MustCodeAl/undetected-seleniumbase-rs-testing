@@ -33,7 +33,7 @@ async fn raw_walmart(sb_cdp: SbCdp) -> Result<()> {
             //     sb.remove_elements('[data-testid="sba-container"]')
             println!("{}", format!("*** Walmart Search for \"{}\":", search));
             println!("{}", format!("    (Results must contain \"{}\".)", required_text));
-            let unique_item_text = Vec::new();
+            let mut unique_item_text: Vec<String> = Vec::new();
             // TODO(source line 22): SeleniumBase CDP method 'click_if_visible' needs manual migration
             //     sb.click_if_visible('[data-automation-id="sb-btn-close-mark"]')
             let items = page.locator("[data-item-id]").all_waiting().await?;

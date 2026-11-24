@@ -36,7 +36,7 @@ async fn raw_walmart_sync(sb_cdp: SbCdp) -> Result<()> {
                 //     sb.remove_elements('[data-testid="sba-container"]')
                 println!("{}", format!("*** Walmart Search for \"{}\":", search));
                 println!("{}", format!("    (Results must contain \"{}\".)", required_text));
-                let unique_item = Vec::new();
+                let mut unique_item: Vec<String> = Vec::new();
                 let pop_up = "[data-automation-id=\"sb-btn-close-mark\"]";
                 // TODO(source line 26): `page.locator()` is not translated
                 //     page.locator(pop_up).count() > 0

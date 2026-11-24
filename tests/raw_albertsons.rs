@@ -33,7 +33,7 @@ async fn raw_albertsons(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.2)).await;
             println!("{}", format!("*** Albertsons Search for \"{}\":", search));
             println!("{}", format!("    (Results must contain \"{}\".)", required_text));
-            let unique_item_text = Vec::new();
+            let mut unique_item_text: Vec<String> = Vec::new();
             let item_selector = "a[href*=\"/meal-plans-recipes/shop/\"]";
             let items = page.locator(item_selector).all_waiting().await?;
             for item in &items {

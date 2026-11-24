@@ -13,7 +13,7 @@ async fn raw_xhr_sb(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             // SB(uc=True, test=True, locale="en"): the browser settings come from the SB_* variables and the settings file
-            let xhr_requests = Vec::new();
+            let mut xhr_requests: Vec<String> = Vec::new();
             // TODO(source line 10): None has no Rust equal here
             //     last_xhr_request = None
             // TODO(source line 11): `colorama.Fore` is not translated
@@ -32,7 +32,7 @@ async fn raw_xhr_sb(sb_cdp: SbCdp) -> Result<()> {
             //     listenXHR(tab)
             // Change url to something that makes ajax requests
             page.goto("https://learn.microsoft.com/en-us/").await?;
-            sb.sleep(2.0).await;
+            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
             for i in 0..10 {
                 // TODO(source line 68): SeleniumBase CDP method 'scroll_down' needs manual migration
                 //     sb.cdp.scroll_down(8)
