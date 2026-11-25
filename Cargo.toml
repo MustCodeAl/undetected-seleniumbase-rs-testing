@@ -6,7 +6,7 @@ license = "MIT"
 publish = false
 
 [dependencies]
-seleniumbase-rs = { path = "../seleniumbase-rs", features = ["testing", "mcp-server", "test-util"] }
+seleniumbase-rs = { git = "https://github.com/MustCodeAl/seleniumbase-rs", branch = "main", features = ["testing", "mcp-server", "test-util"] }
 tokio = { version = "1", features = ["full"] }
 rstest = "0.24"
 serde = { version = "1.0", features = ["derive"] }
