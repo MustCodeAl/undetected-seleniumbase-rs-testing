@@ -13,7 +13,7 @@ async fn test_human_bezier_curve(sb_cdp: SbCdp) -> Result<()> {
 
             // Human-like sub-pixel mouse movement and click
             let person = page.human(Behavior::default());
-            person.click(&page.locator("#app")).await?;
+            person.click(&page.locator("div.turnstile")).await?;
 
             Ok(())
         })
