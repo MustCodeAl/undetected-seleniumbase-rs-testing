@@ -29,7 +29,7 @@ async fn raw_nordstrom(sb_cdp: SbCdp) -> Result<()> {
             let mut unique_item_text: Vec<String> = Vec::new();
             let items = page.locator("article").all_waiting().await?;
             for item in &items {
-                let Ok(description_text) = item.locator("article h3").text().await else {
+                let Ok(description_text) = item.locator("h3").text().await else {
                     continue;
                 };
                 if description_text.is_empty() || unique_item_text.contains(&description_text) {

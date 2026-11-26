@@ -25,7 +25,7 @@ async fn raw_priceline(sb_cdp: SbCdp) -> Result<()> {
             page.locator(input_selector).click().await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(1.2)).await;
             let location = "Portland, OR";
-            let selection = "Oregon, United States";
+            let selection = "span:contains(\"Oregon, United States\")";
             page.locator(input_selector).type_text(location).await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(0.5)).await;
             page.locator(selection).click().await?;

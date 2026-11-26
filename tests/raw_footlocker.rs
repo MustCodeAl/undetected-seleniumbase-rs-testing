@@ -17,14 +17,13 @@ async fn raw_footlocker(sb_cdp: SbCdp) -> Result<()> {
                 .click_if_visible()
                 .await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(1.5)).await;
-            page.locator("input[name=\"query\"]").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.5)).await;
+            let input = "#HeaderSearch--desktop_search_query, input[name=\"query\"]";
+            page.locator(input).click().await?;
+            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
             let search = "Nike Shoes";
-            page.locator("input[name=\"query\"]")
-                .send_keys(search)
+            page.locator(input)
+                .send_keys(&format!("{search}\n"))
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
-            page.locator("ul[id*=\"typeahead\"] li div").click().await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.5)).await;
             let elements = page.locator("a.ProductCard-link").all_waiting().await?;
             if !elements.is_empty() {

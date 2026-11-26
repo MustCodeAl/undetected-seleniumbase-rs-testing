@@ -7,10 +7,10 @@ async fn test_recaptcha(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://seleniumbase.io/apps/recaptcha").await?;
-            page.locator("#checkbox").click().await?;
-            page.locator("#status")
+            page.solve_captcha().await?;
+            page.locator("img#captcha-success")
                 .expect()
-                .to_contain_text("Verified")
+                .to_be_visible()
                 .await?;
             Ok(())
         })

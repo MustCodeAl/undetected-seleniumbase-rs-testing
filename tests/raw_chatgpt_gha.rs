@@ -30,13 +30,14 @@ async fn raw_chatgpt_gha(sb_cdp: SbCdp) -> Result<()> {
                 .click()
                 .await?;
             tracing::info!(query = %query, "submitted prompt");
+            let chat = page.locator(
+                "[data-message-author-role=\"assistant\"] .markdown, [data-assistant-markdown]",
+            );
+            chat.wait_for(State::Visible).await?;
             let _ = page
                 .locator("button[data-testid=\"stop-button\"]")
                 .wait_for(State::Hidden)
                 .await;
-            let chat = page.locator(
-                "[data-message-author-role=\"assistant\"] .markdown, [data-assistant-markdown]",
-            );
             let soup = chat.text().await?.trim().replace("\n\n\n", "\n\n");
             tracing::info!(response = %soup, "received assistant response");
             assert!(!soup.is_empty(), "assistant response must not be empty");
