@@ -1,22 +1,31 @@
-//! Converted from Python by `sbrs import-python`. Run it with `cargo test --test raw_ipify_gha`
-//! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
-//! without a window. A comment marks each statement it could not convert.
+//! CI IP inspection across WebDriver and Pure CDP engines with optional proxy configuration.
 
 use seleniumbase_rs::testing::{Sb, SbCdp, rstest, sb, sb_cdp};
 use seleniumbase_rs::{Result, tokio};
+use std::net::IpAddr;
 
-// TODO(source line 10): this statement outside a test is not converted
-// TODO(source line 16): this statement outside a test is not converted
+fn configured_proxy() -> Option<String> {
+    std::env::var("SB_PROXY")
+        .or_else(|_| std::env::var("PROXY_SERVER"))
+        .ok()
+        .map(|val| val.trim().to_owned())
+        .filter(|val| !val.is_empty())
+}
 
 #[rstest]
 #[tokio::test]
 async fn raw_ipify_gha_1(sb: Sb) -> Result<()> {
     sb.run(async |sb| {
-        // SB(): the browser settings come from the SB_* variables and the settings file
-        // Regular Mode (no proxy)
-        sb.open("https://api.ipify.org").await?;
-        println!("Full IP from ipify:");
-        println!("{}", sb.page_source().await?);
+        sb.open("https://api.ipify.org/").await?;
+        let source = sb.page_source().await?;
+        let body = sb.text("body").await?;
+        let ip = body.trim();
+        tracing::info!(ip = %ip, "direct WebDriver IP from ipify");
+        assert!(!source.is_empty(), "page source must not be empty");
+        assert!(
+            ip.parse::<IpAddr>().is_ok(),
+            "expected valid IP address from ipify, got: {ip}"
+        );
         Ok(())
     })
     .await
@@ -25,15 +34,22 @@ async fn raw_ipify_gha_1(sb: Sb) -> Result<()> {
 #[rstest]
 #[tokio::test]
 async fn raw_ipify_gha_2(sb: Sb) -> Result<()> {
+    let proxy_present = configured_proxy().is_some();
+    tracing::info!(
+        proxy_configured = proxy_present,
+        "running WebDriver ipify check"
+    );
     sb.run(async |sb| {
-        // SB(proxy=proxy): the browser settings come from the SB_* variables and the settings file
-        // Regular Mode (no proxy)
-        // Get proxy from GitHub Secrets
-        // Confirm that proxy was obtained from GitHub Secrets
-        // Regular Mode with proxy from GitHub Secrets
-        sb.open("https://api.ipify.org").await?;
-        println!("Full IP from ipify:");
-        println!("{}", sb.page_source().await?);
+        sb.open("https://api.ipify.org/").await?;
+        let source = sb.page_source().await?;
+        let body = sb.text("body").await?;
+        let ip = body.trim();
+        tracing::info!(ip = %ip, proxy_configured = proxy_present, "WebDriver IP from ipify");
+        assert!(!source.is_empty(), "page source must not be empty");
+        assert!(
+            ip.parse::<IpAddr>().is_ok(),
+            "expected valid IP address from ipify, got: {ip}"
+        );
         Ok(())
     })
     .await
@@ -42,17 +58,23 @@ async fn raw_ipify_gha_2(sb: Sb) -> Result<()> {
 #[rstest]
 #[tokio::test]
 async fn raw_ipify_gha_3(sb_cdp: SbCdp) -> Result<()> {
+    let proxy_present = configured_proxy().is_some();
+    tracing::info!(
+        proxy_configured = proxy_present,
+        "running Pure CDP ipify check"
+    );
     sb_cdp
         .run(async |page| {
-            // SB(proxy=proxy, uc=True): the browser settings come from the SB_* variables and the settings file
-            // Regular Mode (no proxy)
-            // Get proxy from GitHub Secrets
-            // Confirm that proxy was obtained from GitHub Secrets
-            // Regular Mode with proxy from GitHub Secrets
-            // CDP Mode with proxy from GitHub Secrets
-            page.goto("https://api.ipify.org").await?;
-            println!("Full IP from ipify:");
-            println!("{}", page.content().await?);
+            page.goto("https://api.ipify.org/").await?;
+            let content = page.content().await?;
+            let body = page.locator("body").text().await?;
+            let ip = body.trim();
+            tracing::info!(ip = %ip, proxy_configured = proxy_present, "Pure CDP IP from ipify");
+            assert!(!content.is_empty(), "page content must not be empty");
+            assert!(
+                ip.parse::<IpAddr>().is_ok(),
+                "expected valid IP address from ipify, got: {ip}"
+            );
             Ok(())
         })
         .await

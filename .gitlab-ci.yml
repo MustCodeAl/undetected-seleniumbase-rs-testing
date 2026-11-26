@@ -1,11 +1,15 @@
 # GitLab CI for undetected-seleniumbase-rs-testing
-# Runs browser stealth tests in headless/virtual-display Chrome on GitLab shared runners.
+# Verifies test compilation and runs browser stealth tests in Chrome on GitLab shared runners.
 
 stages:
+  - check
   - test
 
 variables:
   CARGO_HOME: "${CI_PROJECT_DIR}/.cargo"
+  CARGO_BUILD_JOBS: "2"
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
   RUST_BACKTRACE: "1"
   SB_HEADLESS: "true"
   DISPLAY: ":99"
@@ -16,12 +20,22 @@ cache:
     - .cargo/
     - target/
 
+check:
+  stage: check
+  image: rust:1.100-bookworm
+  script:
+    - rustc --version
+    - cargo --version
+    - rustup component add rustfmt
+    - cargo fmt --all -- --check
+    - cargo check --tests
+
 test:undetected:
   stage: test
   image: rust:1.100-bookworm
   before_script:
     - apt-get update -qq
-    - apt-get install -y -qq wget curl gnupg xvfb libxi6 libgconf-2-4 libnss3 libasound2 libgbm1
+    - apt-get install -y -qq wget curl gnupg xvfb ca-certificates fonts-liberation libxi6 libnss3 libasound2 libgbm1 libatk-bridge2.0-0 libgtk-3-0
     # Install Google Chrome Stable
     - wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /etc/apt/trusted.gpg.d/google-chrome.gpg
     - echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
@@ -32,6 +46,8 @@ test:undetected:
     - Xvfb :99 -screen 0 1920x1080x24 -ac +extension GLX +render -noreset &
     - sleep 2
   script:
+    - cargo test --test platform_check -- --nocapture
+    - cargo test --test raw_ipify -- --nocapture
     - cargo test --test test_nowsecure -- --nocapture
     - cargo test --test test_turnstile -- --nocapture
     - cargo test --test test_recaptcha -- --nocapture

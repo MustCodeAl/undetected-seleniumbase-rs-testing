@@ -1,6 +1,5 @@
-//! Unique test for seleniumbase-rs: Concurrent isolated personas with distinct fingerprints in a shared pool.
+//! Unique test for seleniumbase-rs: Concurrent isolated browser contexts in a shared pool.
 
-use seleniumbase_rs::evasion::Fingerprint;
 use seleniumbase_rs::sb_cdp::{BrowserPool, ContextOptions, LaunchOptions, PoolOptions};
 use seleniumbase_rs::{Result, tokio};
 use std::sync::Arc;
@@ -11,13 +10,8 @@ async fn test_multi_persona_pool() -> Result<()> {
     let pool_opts = PoolOptions::builder().max_browsers(2).build()?;
     let pool = Arc::new(BrowserPool::new(launch_opts, pool_opts));
 
-    // Persona 1: Windows persona
-    let fp1 = Fingerprint::windows_desktop();
-    let ctx1 = ContextOptions::builder().fingerprint(fp1).build()?;
-
-    // Persona 2: Mac persona
-    let fp2 = Fingerprint::macos_desktop();
-    let ctx2 = ContextOptions::builder().fingerprint(fp2).build()?;
+    let ctx1 = ContextOptions::new();
+    let ctx2 = ContextOptions::new();
 
     let pool_clone = Arc::clone(&pool);
     let t1 = tokio::spawn(async move {

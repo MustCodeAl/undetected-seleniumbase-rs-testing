@@ -24,7 +24,7 @@ async fn raw_southwest(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
             page.locator("input#originationAirportCode").clear().await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
-            page.keyboard().press(Key::Space).await?;
+            page.keyboard().type_text(" ").await?;
             page.keyboard().press(Key::Enter).await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(0.5)).await;
             page.locator("input#originationAirportCode").click().await?;
