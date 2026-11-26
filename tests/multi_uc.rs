@@ -46,7 +46,7 @@ async fn multi_uc() -> Result<()> {
         let outcome = async {
             let page = lease.page();
             page.goto("https://seleniumbase.io/hobbit/login").await?;
-            page.locator("button").click().await?;
+            page.locator("button:not([disabled])").click().await?;
             page.locator("html")
                 .expect()
                 .to_contain_text("Welcome to Middle Earth!")
