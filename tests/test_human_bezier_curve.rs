@@ -1,6 +1,6 @@
 //! Unique test for seleniumbase-rs: Humanized Bézier curve pointer paths and neuromuscular keystroke intervals.
 
-use seleniumbase_rs::evasion::behavior::Behavior;
+use seleniumbase_rs::sb_cdp::human::behavior::Behavior;
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
 use seleniumbase_rs::{Result, tokio};
 

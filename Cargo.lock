@@ -12,12 +12,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "allocator-api2"
-version = "0.2.22"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
-
-[[package]]
 name = "android_system_properties"
 version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1958,10 +1952,9 @@ dependencies = [
 
 [[package]]
 name = "seleniumbase-rs"
-version = "0.9.4"
-source = "git+https://github.com/MustCodeAl/seleniumbase-rs?branch=main#ea1d70a4adb8ef7f349a1228bb01bc2cb1da3e47"
+version = "0.10.0"
+source = "git+https://github.com/MustCodeAl/seleniumbase-rs?branch=main#a69b2ff5f5e8d80b50bd63be5a0fbf433668e643"
 dependencies = [
- "allocator-api2",
  "anstream",
  "async-trait",
  "axum",
