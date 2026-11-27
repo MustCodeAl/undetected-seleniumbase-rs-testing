@@ -1,2 +1,4 @@
 target/
 .DS_Store
+downloaded_drivers/
+latest_logs/

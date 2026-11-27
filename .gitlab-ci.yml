@@ -12,6 +12,7 @@ variables:
   CARGO_PROFILE_DEV_DEBUG: "0"
   RUST_BACKTRACE: "1"
   SB_HEADLESS: "true"
+  SB_NO_SANDBOX: "true"
   DISPLAY: ":99"
 
 cache:

@@ -1953,7 +1953,7 @@ dependencies = [
 [[package]]
 name = "seleniumbase-rs"
 version = "0.10.0"
-source = "git+https://github.com/MustCodeAl/seleniumbase-rs?branch=main#a69b2ff5f5e8d80b50bd63be5a0fbf433668e643"
+source = "git+https://github.com/MustCodeAl/seleniumbase-rs?branch=main#dafe061a756c55a9a9d297933efeb51bb724c126"
 dependencies = [
  "anstream",
  "async-trait",
