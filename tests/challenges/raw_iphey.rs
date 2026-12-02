@@ -27,8 +27,8 @@ async fn raw_iphey(sb_cdp: SbCdp) -> Result<()> {
                 .all_waiting()
                 .await?;
             if items.len() != 5 {
-                return Err(seleniumbase_rs::SeleniumBaseError::AssertionFailed(
-                    "Expecting 5 checks!".to_owned(),
+                return Err(seleniumbase_rs::SeleniumBaseError::assertion_failed(
+                    "Expecting 5 checks!",
                 ));
             }
             for item in &items {

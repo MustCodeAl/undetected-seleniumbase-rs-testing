@@ -41,7 +41,7 @@ async fn raw_cdp(sb_cdp: SbCdp) -> Result<()> {
                 .await?;
             for card in &cards {
                 let text = card.text().await?;
-                println!("{}", format!("* {}", text));
+                println!("* {}", text);
             }
             Ok(())
         })

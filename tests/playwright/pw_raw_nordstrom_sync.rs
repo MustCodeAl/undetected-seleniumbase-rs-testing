@@ -25,31 +25,27 @@ async fn raw_nordstrom_sync(sb_cdp: SbCdp) -> Result<()> {
                     page.scroll(Scroll::By(16.0)).await?;
                     tokio::time::sleep(std::time::Duration::from_secs_f64(0.14)).await;
                 }
-                println!("{}", format!("*** Nordstrom Search for \"{}\":", search));
+                println!("*** Nordstrom Search for \"{search}\":");
                 let mut unique_item_text: Vec<String> = Vec::new();
                 let items = page.locator("article").all_waiting().await?;
                 for item in &items {
-                    if let Ok(description_elem) = item.locator("article h3").all().await {
-                        if let Some(desc) = description_elem.first() {
-                            if let Ok(desc_text) = desc.text().await {
-                                if !unique_item_text.contains(&desc_text) {
-                                    unique_item_text.push(desc_text.clone());
-                                    let mut price_text = String::new();
-                                    if let Ok(price_elem) = item
-                                        .locator("div div span[aria-hidden=\"true\"]")
-                                        .all()
-                                        .await
-                                    {
-                                        if let Some(price) = price_elem.first() {
-                                            if let Ok(p_text) = price.text().await {
-                                                price_text = p_text;
-                                            }
-                                        }
-                                    }
-                                    println!("* {} ({})", desc_text, price_text);
-                                }
-                            }
+                    if let Ok(description_elem) = item.locator("article h3").all().await
+                        && let Some(desc) = description_elem.first()
+                        && let Ok(desc_text) = desc.text().await
+                        && !unique_item_text.contains(&desc_text)
+                    {
+                        unique_item_text.push(desc_text.clone());
+                        let mut price_text = String::new();
+                        if let Ok(price_elem) = item
+                            .locator("div div span[aria-hidden=\"true\"]")
+                            .all()
+                            .await
+                            && let Some(price) = price_elem.first()
+                            && let Ok(p_text) = price.text().await
+                        {
+                            price_text = p_text;
                         }
+                        println!("* {desc_text} ({price_text})");
                     }
                 }
                 Ok(())

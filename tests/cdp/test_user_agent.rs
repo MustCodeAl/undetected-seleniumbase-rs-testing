@@ -10,7 +10,7 @@ use seleniumbase_rs::{Result, tokio};
 async fn test_user_agent(sb: Sb) -> Result<()> {
     sb.run(async |sb| {
         let user_agent = sb.user_agent().await?;
-        println!("{}", format!("\nUser Agent = \"{}\"", user_agent));
+        println!("\nUser Agent = \"{}\"", user_agent);
         Ok(())
     })
     .await

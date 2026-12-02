@@ -20,7 +20,7 @@ async fn raw_tiktok(sb_cdp: SbCdp) -> Result<()> {
                 .await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(0.3)).await;
             let text = page.locator("h2[data-e2e=\"user-bio\"]").text().await?;
-            println!("{}", format!("*** {}", text));
+            println!("*** {}", text);
             page.locator("button:contains(\"Refresh\")")
                 .click_if_visible()
                 .await?;
@@ -34,7 +34,7 @@ async fn raw_tiktok(sb_cdp: SbCdp) -> Result<()> {
                 let alt = item.attribute("alt").await?.unwrap_or_default();
                 println!("* {index}: {alt}");
             }
-            println!("{}", format!("*** {} total items found!", items.len()));
+            println!("*** {} total items found!", items.len());
             tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
             page.screenshot().await?;
             Ok(())

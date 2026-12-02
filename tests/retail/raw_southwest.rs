@@ -59,10 +59,7 @@ async fn raw_southwest(sb_cdp: SbCdp) -> Result<()> {
                 .locator("[aria-current=\"true\"] span[class*=\"cal\"]")
                 .text()
                 .await?;
-            println!(
-                "{}",
-                format!("**** Flights from {} to {} ****", origin, destination)
-            );
+            println!("**** Flights from {origin} to {destination} ****");
             let flights = page
                 .locator("li.air-booking-select-detail")
                 .all_waiting()

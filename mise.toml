@@ -1,0 +1,45 @@
+# Tools and tasks for undetected-seleniumbase-rs-testing (https://mise.jdx.dev).
+#
+#   mise install     the toolchain below
+#   mise run gate    fmt, compile check, clippy, deslopfy, and cargo-deny
+
+[tools]
+# Plain tool versions (no `[env]`, no `components` table) so mise needs no trust prompt.
+rust = "1.100"
+cargo-deny = "0.20"
+
+[tasks.fmt]
+description = "Formatting check"
+run = "cargo fmt --all -- --check"
+
+[tasks.check]
+description = "Compile check across all integration test targets"
+env = { CARGO_BUILD_JOBS = "2", CARGO_INCREMENTAL = "0", CARGO_PROFILE_DEV_DEBUG = "0" }
+run = "cargo check --tests"
+
+[tasks.lint]
+description = "Clippy across all integration test targets (-D warnings)"
+env = { CARGO_BUILD_JOBS = "2", CARGO_INCREMENTAL = "0", CARGO_PROFILE_DEV_DEBUG = "0" }
+run = "cargo clippy --tests -- -D warnings"
+
+[tasks.deslopfy]
+description = "Static quality lint check"
+run = "cargo deslopfy"
+
+[tasks.deny]
+description = "Dependency policy (licenses, bans, advisories, sources)"
+run = "cargo deny --all-features check"
+
+[tasks.audit]
+description = "RustSec advisories"
+run = "cargo audit"
+
+[tasks.gate]
+description = "fmt, check, lint, deslopfy and deny, one after the other (no live Chrome tests)"
+run = [
+  { task = "fmt" },
+  { task = "check" },
+  { task = "lint" },
+  { task = "deslopfy" },
+  { task = "deny" },
+]

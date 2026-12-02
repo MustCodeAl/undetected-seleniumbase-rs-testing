@@ -21,10 +21,10 @@ async fn raw_reddit(sb_cdp: SbCdp) -> Result<()> {
                 tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
             }
             let posts = page.locator(post_title).all_waiting().await?;
-            println!("{}", format!("*** Reddit Posts for \"{}\":", search));
+            println!("*** Reddit Posts for \"{}\":", search);
             for post in &posts {
                 let text = post.text().await?;
-                println!("{}", format!("* {}", text));
+                println!("* {}", text);
             }
             page.screenshot().await?;
             Ok(())

@@ -2,3 +2,6 @@ target/
 .DS_Store
 downloaded_drivers/
 latest_logs/
+/.mise/
+/.cargo/
+/.cargo-audit/
