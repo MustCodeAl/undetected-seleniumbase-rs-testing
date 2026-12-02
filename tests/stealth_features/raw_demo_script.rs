@@ -14,7 +14,7 @@ async fn raw_demo_script(sb: Sb) -> Result<()> {
         sb.goto(url).await?;
         sb.highlight("#ua_string").await?;
         let user_agent_detected = sb.text("#ua_string").await?;
-        println!("{}", format!("\n\nUser-Agent: {}\n\n", user_agent_detected));
+        println!("\n\nUser-Agent: {}\n\n", user_agent_detected);
         Ok(())
     })
     .await

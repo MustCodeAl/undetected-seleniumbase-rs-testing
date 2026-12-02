@@ -21,7 +21,7 @@ async fn raw_seatgeek_sync(sb_cdp: SbCdp) -> Result<()> {
                 tokio::time::sleep(std::time::Duration::from_secs_f64(1.6)).await;
                 page.locator("li#active-result-item").click().await?;
                 tokio::time::sleep(std::time::Duration::from_secs_f64(4.2)).await;
-                println!("{}", format!("*** SeatGeek Search for \"{}\":", query));
+                println!("*** SeatGeek Search for \"{}\":", query);
                 let items = page.locator("[data-testid=\"listing-item\"]");
                 let count = items.count().await.unwrap_or(0);
                 for _i in 0..count {}

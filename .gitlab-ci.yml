@@ -1,40 +1,131 @@
 # GitLab CI for undetected-seleniumbase-rs-testing
 # Verifies test compilation and runs browser stealth tests in Chrome on GitLab shared runners.
 
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+  rules:
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: '$CI_COMMIT_BRANCH =~ /^(lane|batch|chore)\//'
+    - if: $CI_PIPELINE_SOURCE == "web"
+
+default:
+  interruptible: true
+  retry:
+    max: 1
+    when: runner_system_failure
+
 stages:
   - check
   - test
 
 variables:
+  RUST_VERSION: "1.100"
   CARGO_HOME: "${CI_PROJECT_DIR}/.cargo"
   CARGO_BUILD_JOBS: "2"
   CARGO_INCREMENTAL: "0"
   CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_TERM_COLOR: always
   RUST_BACKTRACE: "1"
   SB_HEADLESS: "true"
   SB_NO_SANDBOX: "true"
   DISPLAY: ":99"
+  MISE_VERSION: "v2026.12.0"
+  MISE_INSTALL_PATH: /usr/local/bin/mise
 
-cache:
-  key: "${CI_COMMIT_REF_SLUG}"
-  paths:
-    - .cargo/
-    - target/
+.rules_automatic:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  - if: '$CI_COMMIT_BRANCH =~ /^(lane|batch|chore)\//'
+  - if: $CI_PIPELINE_SOURCE == "web"
+    when: manual
+    allow_failure: true
+
+.mise_install:
+  - command -v mise >/dev/null || curl --proto '=https' --tlsv1.2 -fsSL https://mise.run | sh
+  - mise --version
+  - mise install
+
+.rust:
+  image: rust:${RUST_VERSION}-bookworm
+  variables:
+    MISE_ENABLE_TOOLS: rust
+  before_script:
+    - !reference [.mise_install]
+    - mise exec -- rustup component add clippy rustfmt
+    - mise exec -- rustup show active-toolchain
+
+.target_cache:
+  cache:
+    key:
+      prefix: rust-target
+      files:
+        - Cargo.lock
+    paths:
+      - .cargo/registry/index/
+      - .cargo/registry/cache/
+      - .cargo/git/db/
+      - target/
+    when: always
 
 check:
   stage: check
-  image: rust:1.100-bookworm
+  extends:
+    - .rust
+    - .target_cache
+  rules:
+    - !reference [.rules_automatic]
   script:
-    - rustc --version
-    - cargo --version
-    - rustup component add rustfmt
-    - cargo fmt --all -- --check
-    - cargo check --tests
+    - mise exec -- cargo --version
+    - mise run fmt
+    - mise run check
+
+supply-chain:
+  stage: check
+  extends: .rust
+  rules:
+    - !reference [.rules_automatic]
+  variables:
+    MISE_ENABLE_TOOLS: rust,cargo-deny
+    MISE_DATA_DIR: $CI_PROJECT_DIR/.mise
+    MISE_CACHE_DIR: $CI_PROJECT_DIR/.mise/cache
+  cache:
+    - key:
+        prefix: supply-chain
+        files:
+          - Cargo.lock
+      paths:
+        - .cargo-audit/
+        - .cargo/registry/index/
+        - .cargo/registry/cache/
+        - .cargo/git/db/
+      when: always
+    - key:
+        prefix: mise-supply-chain-amd64
+        files:
+          - mise.toml
+      paths:
+        - .mise/installs/
+        - .mise/cache/
+      when: always
+  script:
+    - mise exec -- cargo install --locked --root .cargo-audit cargo-audit
+    - export PATH="$CI_PROJECT_DIR/.cargo-audit/bin:$PATH"
+    - mise run deny
+    - mise exec -- cargo audit
 
 test:undetected:
   stage: test
-  image: rust:1.100-bookworm
+  extends:
+    - .rust
+    - .target_cache
+  rules:
+    - !reference [.rules_automatic]
   before_script:
+    - !reference [.mise_install]
     - apt-get update -qq
     - apt-get install -y -qq wget curl gnupg xvfb ca-certificates fonts-liberation libxi6 libnss3 libasound2 libgbm1 libatk-bridge2.0-0 libgtk-3-0
     # Install Google Chrome Stable
@@ -47,13 +138,13 @@ test:undetected:
     - Xvfb :99 -screen 0 1920x1080x24 -ac +extension GLX +render -noreset &
     - sleep 2
   script:
-    - cargo test --test platform_check -- --nocapture
-    - cargo test --test raw_ipify -- --nocapture
-    - cargo test --test test_nowsecure -- --nocapture
-    - cargo test --test test_turnstile -- --nocapture
-    - cargo test --test test_recaptcha -- --nocapture
-    - cargo test --test test_sannysoft -- --nocapture
-    - cargo test --test test_gitlab -- --nocapture
+    - mise exec -- cargo test --test platform_check -- --nocapture
+    - mise exec -- cargo test --test raw_ipify -- --nocapture
+    - mise exec -- cargo test --test test_nowsecure -- --nocapture
+    - mise exec -- cargo test --test test_turnstile -- --nocapture
+    - mise exec -- cargo test --test test_recaptcha -- --nocapture
+    - mise exec -- cargo test --test test_sannysoft -- --nocapture
+    - mise exec -- cargo test --test test_gitlab -- --nocapture
   artifacts:
     when: always
     expire_in: 1 week

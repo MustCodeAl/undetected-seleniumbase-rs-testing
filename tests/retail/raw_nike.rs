@@ -25,11 +25,11 @@ async fn raw_nike(sb_cdp: SbCdp) -> Result<()> {
             let details = "ul[data-testid*=\"products\"] figure .details";
             let elements = page.locator(details).all_waiting().await?;
             if !elements.is_empty() {
-                println!("{}", format!("**** Found results for \"{}\": ****", search));
+                println!("**** Found results for \"{}\": ****", search);
             }
             for element in &elements {
                 let text = element.text().await?;
-                println!("{}", format!("* {}", text));
+                println!("* {}", text);
             }
             tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
             page.screenshot().await?;

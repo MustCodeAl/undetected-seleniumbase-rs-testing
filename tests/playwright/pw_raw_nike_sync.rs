@@ -22,7 +22,7 @@ async fn raw_nike_sync(sb_cdp: SbCdp) -> Result<()> {
                 let items = page.locator(details);
                 let count = items.count().await.unwrap_or(0);
                 if count > 0 {
-                    println!("{}", format!("**** Found results for \"{}\": ****", search));
+                    println!("**** Found results for \"{}\": ****", search);
                 }
                 for _i in 0..count {}
                 Ok(())

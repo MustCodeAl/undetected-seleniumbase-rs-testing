@@ -25,7 +25,7 @@ async fn raw_nordstrom(sb_cdp: SbCdp) -> Result<()> {
                 page.scroll(Scroll::By(16.0)).await?;
                 tokio::time::sleep(std::time::Duration::from_secs_f64(0.14)).await;
             }
-            println!("{}", format!("*** Nordstrom Search for \"{}\":", search));
+            println!("*** Nordstrom Search for \"{}\":", search);
             let mut unique_item_text: Vec<String> = Vec::new();
             let items = page.locator("article").all_waiting().await?;
             for item in &items {

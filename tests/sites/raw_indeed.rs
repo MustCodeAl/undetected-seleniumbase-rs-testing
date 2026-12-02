@@ -62,7 +62,7 @@ async fn raw_indeed(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(std::time::Duration::from_secs_f64(0.1)).await;
             page.locator(search_box).send_keys(company).await?;
             page.locator("button[type=\"submit\"]").click().await?;
-            page.locator(&format!("a:contains(\"{company}\")"))
+            page.locator(format!("a:contains(\"{company}\")"))
                 .click()
                 .await?;
             let name_header = "div[itemprop=\"name\"]";

@@ -2,11 +2,13 @@
 name = "undetected-seleniumbase-rs-testing"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 publish = false
+autotests = false
 
 [dependencies]
-seleniumbase-rs = { git = "https://github.com/MustCodeAl/seleniumbase-rs", branch = "main", features = ["testing", "mcp-server", "test-util"] }
+seleniumbase-rs = { version = "0.15.0", git = "https://github.com/MustCodeAl/seleniumbase-rs", branch = "main", features = ["testing", "test-util"] }
 tokio = { version = "1", features = ["full"] }
 rstest = "0.24"
 serde = { version = "1.0", features = ["derive"] }
@@ -14,3 +16,287 @@ serde_json = "1.0"
 tracing = "0.1"
 tracing-subscriber = "0.3"
 tempfile = "3"
+
+[[test]]
+name = "multi_uc"
+path = "tests/cdp/multi_uc.rs"
+
+[[test]]
+name = "my_socialblade"
+path = "tests/sites/my_socialblade.rs"
+
+[[test]]
+name = "no_driver"
+path = "tests/cdp/no_driver.rs"
+
+[[test]]
+name = "platform_check"
+path = "tests/cdp/platform_check.rs"
+
+[[test]]
+name = "pw_raw_basic_sync"
+path = "tests/playwright/pw_raw_basic_sync.rs"
+
+[[test]]
+name = "pw_raw_bing_cap_sync"
+path = "tests/playwright/pw_raw_bing_cap_sync.rs"
+
+[[test]]
+name = "pw_raw_cf_cap_sync"
+path = "tests/playwright/pw_raw_cf_cap_sync.rs"
+
+[[test]]
+name = "pw_raw_footlocker_sync"
+path = "tests/playwright/pw_raw_footlocker_sync.rs"
+
+[[test]]
+name = "pw_raw_gas_info_sync"
+path = "tests/playwright/pw_raw_gas_info_sync.rs"
+
+[[test]]
+name = "pw_raw_gitlab_sync"
+path = "tests/playwright/pw_raw_gitlab_sync.rs"
+
+[[test]]
+name = "pw_raw_nike_sync"
+path = "tests/playwright/pw_raw_nike_sync.rs"
+
+[[test]]
+name = "pw_raw_nordstrom_sync"
+path = "tests/playwright/pw_raw_nordstrom_sync.rs"
+
+[[test]]
+name = "pw_raw_planetmc_sync"
+path = "tests/playwright/pw_raw_planetmc_sync.rs"
+
+[[test]]
+name = "pw_raw_seatgeek_sync"
+path = "tests/playwright/pw_raw_seatgeek_sync.rs"
+
+[[test]]
+name = "pw_raw_walmart_sync"
+path = "tests/playwright/pw_raw_walmart_sync.rs"
+
+[[test]]
+name = "raw_albertsons"
+path = "tests/retail/raw_albertsons.rs"
+
+[[test]]
+name = "raw_antibot_login"
+path = "tests/challenges/raw_antibot_login.rs"
+
+[[test]]
+name = "raw_bestwestern"
+path = "tests/retail/raw_bestwestern.rs"
+
+[[test]]
+name = "raw_cdp"
+path = "tests/cdp/raw_cdp.rs"
+
+[[test]]
+name = "raw_cdp_drivers"
+path = "tests/cdp/raw_cdp_drivers.rs"
+
+[[test]]
+name = "raw_cdp_etsy"
+path = "tests/cdp/raw_cdp_etsy.rs"
+
+[[test]]
+name = "raw_cdp_mode"
+path = "tests/cdp/raw_cdp_mode.rs"
+
+[[test]]
+name = "raw_chatgpt"
+path = "tests/sites/raw_chatgpt.rs"
+
+[[test]]
+name = "raw_chatgpt_gha"
+path = "tests/sites/raw_chatgpt_gha.rs"
+
+[[test]]
+name = "raw_consultapublica"
+path = "tests/sites/raw_consultapublica.rs"
+
+[[test]]
+name = "raw_demo_script"
+path = "tests/stealth_features/raw_demo_script.rs"
+
+[[test]]
+name = "raw_drag_and_drop"
+path = "tests/stealth_features/raw_drag_and_drop.rs"
+
+[[test]]
+name = "raw_easyjet"
+path = "tests/retail/raw_easyjet.rs"
+
+[[test]]
+name = "raw_footlocker"
+path = "tests/retail/raw_footlocker.rs"
+
+[[test]]
+name = "raw_gas_records"
+path = "tests/sites/raw_gas_records.rs"
+
+[[test]]
+name = "raw_gitlab"
+path = "tests/sites/raw_gitlab.rs"
+
+[[test]]
+name = "raw_gitlab_uc"
+path = "tests/sites/raw_gitlab_uc.rs"
+
+[[test]]
+name = "raw_glassdoor"
+path = "tests/sites/raw_glassdoor.rs"
+
+[[test]]
+name = "raw_handle_alerts"
+path = "tests/stealth_features/raw_handle_alerts.rs"
+
+[[test]]
+name = "raw_homedepot"
+path = "tests/retail/raw_homedepot.rs"
+
+[[test]]
+name = "raw_hyatt"
+path = "tests/retail/raw_hyatt.rs"
+
+[[test]]
+name = "raw_indeed"
+path = "tests/sites/raw_indeed.rs"
+
+[[test]]
+name = "raw_iphey"
+path = "tests/challenges/raw_iphey.rs"
+
+[[test]]
+name = "raw_ipify"
+path = "tests/challenges/raw_ipify.rs"
+
+[[test]]
+name = "raw_ipify_gha"
+path = "tests/challenges/raw_ipify_gha.rs"
+
+[[test]]
+name = "raw_mfa_login"
+path = "tests/challenges/raw_mfa_login.rs"
+
+[[test]]
+name = "raw_nike"
+path = "tests/retail/raw_nike.rs"
+
+[[test]]
+name = "raw_nordstrom"
+path = "tests/retail/raw_nordstrom.rs"
+
+[[test]]
+name = "raw_pixelscan"
+path = "tests/challenges/raw_pixelscan.rs"
+
+[[test]]
+name = "raw_priceline"
+path = "tests/retail/raw_priceline.rs"
+
+[[test]]
+name = "raw_reddit"
+path = "tests/sites/raw_reddit.rs"
+
+[[test]]
+name = "raw_res_nike"
+path = "tests/stealth_features/raw_res_nike.rs"
+
+[[test]]
+name = "raw_res_sb"
+path = "tests/stealth_features/raw_res_sb.rs"
+
+[[test]]
+name = "raw_serienstream"
+path = "tests/sites/raw_serienstream.rs"
+
+[[test]]
+name = "raw_socialblade"
+path = "tests/sites/raw_socialblade.rs"
+
+[[test]]
+name = "raw_southwest"
+path = "tests/retail/raw_southwest.rs"
+
+[[test]]
+name = "raw_tiktok"
+path = "tests/sites/raw_tiktok.rs"
+
+[[test]]
+name = "raw_turnstile"
+path = "tests/challenges/raw_turnstile.rs"
+
+[[test]]
+name = "raw_turnstile_cdp_mode"
+path = "tests/challenges/raw_turnstile_cdp_mode.rs"
+
+[[test]]
+name = "raw_uc_mode"
+path = "tests/cdp/raw_uc_mode.rs"
+
+[[test]]
+name = "raw_upwork_cdp_mode"
+path = "tests/cdp/raw_upwork_cdp_mode.rs"
+
+[[test]]
+name = "raw_walmart"
+path = "tests/retail/raw_walmart.rs"
+
+[[test]]
+name = "raw_wsform"
+path = "tests/stealth_features/raw_wsform.rs"
+
+[[test]]
+name = "raw_xhr_sb"
+path = "tests/stealth_features/raw_xhr_sb.rs"
+
+[[test]]
+name = "test_ai_stealth_extraction"
+path = "tests/stealth_features/test_ai_stealth_extraction.rs"
+
+[[test]]
+name = "test_bidi_stealth_stream"
+path = "tests/stealth_features/test_bidi_stealth_stream.rs"
+
+[[test]]
+name = "test_gitlab"
+path = "tests/challenges/test_gitlab.rs"
+
+[[test]]
+name = "test_human_bezier_curve"
+path = "tests/cdp/test_human_bezier_curve.rs"
+
+[[test]]
+name = "test_multi_persona_pool"
+path = "tests/cdp/test_multi_persona_pool.rs"
+
+[[test]]
+name = "test_nowsecure"
+path = "tests/challenges/test_nowsecure.rs"
+
+[[test]]
+name = "test_recaptcha"
+path = "tests/challenges/test_recaptcha.rs"
+
+[[test]]
+name = "test_sannysoft"
+path = "tests/challenges/test_sannysoft.rs"
+
+[[test]]
+name = "test_streaming_har_stealth"
+path = "tests/stealth_features/test_streaming_har_stealth.rs"
+
+[[test]]
+name = "test_turnstile"
+path = "tests/challenges/test_turnstile.rs"
+
+[[test]]
+name = "test_user_agent"
+path = "tests/cdp/test_user_agent.rs"
+
+[[test]]
+name = "uc_cdp_events"
+path = "tests/cdp/uc_cdp_events.rs"
