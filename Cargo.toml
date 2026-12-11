@@ -8,7 +8,7 @@ publish = false
 autotests = false
 
 [dependencies]
-seleniumbase-rs = { version = "0.15.0", git = "https://github.com/MustCodeAl/seleniumbase-rs", branch = "main", features = ["testing", "test-util"] }
+seleniumbase-rs = { version = "0.16.1", git = "https://github.com/MustCodeAl/seleniumbase-rs", branch = "main", features = ["testing", "test-util"] }
 tokio = { version = "1", features = ["full"] }
 rstest = "0.24"
 serde = { version = "1.0", features = ["derive"] }

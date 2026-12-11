@@ -1,4 +1,4 @@
-//! Converted from Python by `sbrs import-python`. Run it with `cargo test --test raw_nike_sync`
+//! Converted from Python by `sbrs import-python`. Run it with `cargo test --test pw_raw_nike_sync`
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
 //! without a window.
 
@@ -28,8 +28,8 @@ async fn raw_nike_sync(sb_cdp: SbCdp) -> Result<()> {
                 Ok(())
             }
             .await;
-            if let Err(e) = &attempt {
-                println!("{}", e);
+            if let Err(err) = &attempt {
+                println!("{err}");
             }
             Ok(())
         })

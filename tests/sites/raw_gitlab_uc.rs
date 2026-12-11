@@ -10,7 +10,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_gitlab_uc(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True): the browser settings come from the SB_* variables and the settings file
             let url = "https://gitlab.com/users/sign_in";
             page.goto(url).await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;

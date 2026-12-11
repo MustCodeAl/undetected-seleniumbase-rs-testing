@@ -11,7 +11,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_chatgpt(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True, ad_block=True): the browser settings come from the SB_* variables and the settings file
             page.goto("https://chatgpt.com/").await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
             let close_1 = "button[aria-label=\"Close dialog\"]";

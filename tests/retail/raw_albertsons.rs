@@ -10,7 +10,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_albertsons(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True, locale="en"): the browser settings come from the SB_* variables and the settings file
             page.goto("https://www.albertsons.com/recipes/").await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
             page.evaluate(

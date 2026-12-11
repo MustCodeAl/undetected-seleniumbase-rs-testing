@@ -9,7 +9,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn my_socialblade(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True, ad_block=True, pls="none"): the browser settings come from the SB_* variables and the settings file
             page.goto("https://socialblade.com/youtube/channel/UCSQElO8vQmNPuTgdd83BHdw")
                 .await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;

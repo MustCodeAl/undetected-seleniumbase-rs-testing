@@ -10,8 +10,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_cdp_drivers(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True): the browser settings come from the SB_* variables and the settings file
-            // An example of switching between multiple tabs.
             let url1 = "https://seleniumbase.io/antibot/login";
             page.goto(url1).await?;
             let url2 = "https://seleniumbase.io/hobbit/login";

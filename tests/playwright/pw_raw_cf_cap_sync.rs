@@ -1,4 +1,4 @@
-//! Converted from Python by `sbrs import-python`. Run it with `cargo test --test raw_cf_cap_sync`
+//! Converted from Python by `sbrs import-python`. Run it with `cargo test --test pw_raw_cf_cap_sync`
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
 //! without a window.
 

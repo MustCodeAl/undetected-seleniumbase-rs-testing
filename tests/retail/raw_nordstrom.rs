@@ -1,6 +1,6 @@
 //! Converted from Python by `sbrs import-python`. Run it with `cargo test --test raw_nordstrom`
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
-//! without a window. A comment marks each statement it could not convert.
+//! without a window.
 
 use seleniumbase_rs::sb_cdp::Scroll;
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
@@ -11,7 +11,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_nordstrom(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True, locale="en"): the browser settings come from the SB_* variables and the settings file
             page.goto("https://www.nordstrom.com/").await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(2.2)).await;
             page.locator("input#keyword-search-input").click().await?;

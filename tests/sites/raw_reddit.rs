@@ -9,7 +9,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_reddit(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True, use_chromium=True): the browser settings come from the SB_* variables and the settings file
             let search = "reddit+scraper";
             let url = format!("https://www.reddit.com/r/webscraping/search/?q={}", search);
             page.goto(&url).await?;

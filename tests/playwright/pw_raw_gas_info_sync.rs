@@ -1,4 +1,4 @@
-//! Converted from Python by `sbrs import-python`. Run it with `cargo test --test raw_gas_info_sync`
+//! Converted from Python by `sbrs import-python`. Run it with `cargo test --test pw_raw_gas_info_sync`
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
 //! without a window.
 
@@ -31,8 +31,8 @@ async fn raw_gas_info_sync(sb_cdp: SbCdp) -> Result<()> {
                 tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
                 Ok(())
             }.await;
-            if let Err(e) = &attempt {
-                println!("{}", e);
+            if let Err(err) = &attempt {
+                println!("{err}");
             }
             Ok(())
         })

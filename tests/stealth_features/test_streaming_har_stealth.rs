@@ -11,7 +11,6 @@ async fn test_streaming_har_stealth(sb_cdp: SbCdp) -> Result<()> {
             let temp_dir = tempfile::tempdir().expect("temp dir");
             let har_path = temp_dir.path().join("stealth_stream.har");
 
-            // Start HAR recording
             let recorder = page.start_har().await?;
 
             page.goto("https://nowsecure.nl").await?;
@@ -20,7 +19,6 @@ async fn test_streaming_har_stealth(sb_cdp: SbCdp) -> Result<()> {
                 .to_contain_text("undetected")
                 .await?;
 
-            // Finish and save HAR
             let har = recorder.finish().await?;
             har.save(&har_path)?;
             assert!(har_path.exists(), "HAR log file should exist");

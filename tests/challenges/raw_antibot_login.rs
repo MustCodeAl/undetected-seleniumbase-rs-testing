@@ -7,7 +7,6 @@ use seleniumbase_rs::{Result, tokio};
 #[tokio::test]
 async fn raw_antibot_login(sb: Sb) -> Result<()> {
     sb.run(async |sb| {
-        // SB(uc=True, test=True): the browser settings come from the SB_* variables and the settings file
         let url = "https://seleniumbase.io/antibot/login";
         sb.uc_open_with_disconnect(url).await?;
         sb.press_key("tab").await?;

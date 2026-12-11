@@ -10,7 +10,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_bestwestern(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True, locale="en", guest=True): the browser settings come from the SB_* variables and the settings file
             page.goto("https://www.bestwestern.com/en_US.html").await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
             page.locator(".onetrust-close-btn-handler")

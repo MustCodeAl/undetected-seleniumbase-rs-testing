@@ -9,7 +9,6 @@ use seleniumbase_rs::{Result, tokio};
 #[tokio::test]
 async fn raw_turnstile(sb: Sb) -> Result<()> {
     sb.run(async |sb| {
-        // SB(uc=True, test=True): the browser settings come from the SB_* variables and the settings file
         let url = "https://seleniumbase.io/apps/turnstile";
         sb.uc_open_with_reconnect(url).await?;
         sb.solve_captcha().await?;

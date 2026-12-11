@@ -1,6 +1,6 @@
 //! Converted from Python by `sbrs import-python`. Run it with `cargo test --test raw_uc_mode`
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
-//! without a window. A comment marks each statement it could not convert.
+//! without a window.
 
 use seleniumbase_rs::testing::{Sb, rstest, sb};
 use seleniumbase_rs::{Result, tokio};
@@ -9,7 +9,6 @@ use seleniumbase_rs::{Result, tokio};
 #[tokio::test]
 async fn raw_uc_mode_1(sb: Sb) -> Result<()> {
     sb.run(async |sb| {
-        // SB(uc=True, test=True, incognito=True): the browser settings come from the SB_* variables and the settings file
         sb.goto("https://seleniumbase.io/hobbit/login").await?;
         sb.sleep(1.0).await;
         sb.click("button span#mySpan").await?;
@@ -29,7 +28,6 @@ async fn raw_uc_mode_1(sb: Sb) -> Result<()> {
 #[tokio::test]
 async fn raw_uc_mode_2(sb: Sb) -> Result<()> {
     sb.run(async |sb| {
-        // SB(uc=True, test=True, incognito=True): the browser settings come from the SB_* variables and the settings file
         sb.goto("https://www.virtualmanager.com/en/login").await?;
         sb.sleep(1.5).await;
         let page_title = sb.title().await?;
