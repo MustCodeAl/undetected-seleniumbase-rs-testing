@@ -11,7 +11,6 @@ async fn test_human_bezier_curve(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             page.goto("https://seleniumbase.io/apps/turnstile").await?;
 
-            // Human-like sub-pixel mouse movement and click
             let person = page.human(Behavior::default());
             person.click(&page.locator("div.turnstile")).await?;
 

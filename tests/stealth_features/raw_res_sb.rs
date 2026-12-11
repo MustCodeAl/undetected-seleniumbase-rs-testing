@@ -8,7 +8,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_res_sb(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True, locale="en"): the browser settings come from the SB_* variables and the settings file
             page.goto("about:blank").await?;
             page.execute("Network.enable", serde_json::json!({}))
                 .await?;

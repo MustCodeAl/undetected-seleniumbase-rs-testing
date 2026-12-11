@@ -10,7 +10,6 @@ async fn test_ai_stealth_extraction(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             page.goto("https://bot.sannysoft.com").await?;
 
-            // Extract page content directly from DOM
             let html = page.content().await?;
             assert!(!html.is_empty(), "Extracted content must not be empty");
             assert!(

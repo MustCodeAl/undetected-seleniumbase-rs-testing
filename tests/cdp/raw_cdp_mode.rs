@@ -46,8 +46,8 @@ async fn raw_cdp_mode(sb_cdp: SbCdp) -> Result<()> {
                 Ok(())
             }
             .await;
-            if let Err(e) = &attempt {
-                println!("{}", e);
+            if let Err(err) = &attempt {
+                println!("{err}");
             }
             Ok(())
         })

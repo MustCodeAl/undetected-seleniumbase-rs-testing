@@ -10,7 +10,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_gitlab(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True, locale_code="en"): the browser settings come from the SB_* variables and the settings file
             page.goto("https://gitlab.com/users/sign_in").await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
             page.solve_captcha().await?;

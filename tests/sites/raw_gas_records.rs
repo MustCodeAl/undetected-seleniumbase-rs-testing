@@ -9,7 +9,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_gas_records(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True): the browser settings come from the SB_* variables and the settings file
             let url = "https://www.gassaferegister.co.uk/gas-safety/gas-safety-certificates-records/building-regulations-certificate/order-replacement-building-regulations-certificate/";
             page.goto(url).await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(0.6)).await;

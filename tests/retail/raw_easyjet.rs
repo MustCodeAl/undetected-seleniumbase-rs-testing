@@ -1,6 +1,6 @@
 //! Converted from Python by `sbrs import-python`. Run it with `cargo test --test raw_easyjet`
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
-//! without a window. A comment marks each statement it could not convert.
+//! without a window.
 
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
 use seleniumbase_rs::{Result, tokio};
@@ -10,7 +10,6 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_easyjet(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
-            // SB(uc=True, test=True, locale="en", ad_block=True): the browser settings come from the SB_* variables and the settings file
             page.goto("https://www.easyjet.com/en/").await?;
             tokio::time::sleep(std::time::Duration::from_secs_f64(1.8)).await;
             page.locator("button#ensRejectAds")
