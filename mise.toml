@@ -7,6 +7,7 @@
 # Plain tool versions (no `[env]`, no `components` table) so mise needs no trust prompt.
 rust = "1.100"
 cargo-deny = "0.20"
+cargo-nextest = "0.9"
 
 [tasks.fmt]
 description = "Formatting check"
@@ -21,6 +22,11 @@ run = "cargo check --tests"
 description = "Clippy across all integration test targets (-D warnings)"
 env = { CARGO_BUILD_JOBS = "2", CARGO_INCREMENTAL = "0", CARGO_PROFILE_DEV_DEBUG = "0" }
 run = "cargo clippy --tests -- -D warnings"
+
+[tasks.nextest]
+description = "Compile all integration test targets via nextest (no live Chrome site tests)"
+env = { CARGO_BUILD_JOBS = "2", CARGO_INCREMENTAL = "0", CARGO_PROFILE_DEV_DEBUG = "0" }
+run = "cargo nextest run --no-tests=pass --no-run"
 
 [tasks.deslopfy]
 description = "Static quality lint check"
@@ -42,4 +48,11 @@ run = [
   { task = "lint" },
   { task = "deslopfy" },
   { task = "deny" },
+]
+
+[tasks.nextest-gate]
+description = "Gate plus nextest test compilation (--no-run, no live Chrome site tests)"
+run = [
+  { task = "gate" },
+  { task = "nextest" },
 ]
