@@ -28,6 +28,42 @@ description = "Compile all integration test targets via nextest (no live Chrome 
 env = { CARGO_BUILD_JOBS = "2", CARGO_INCREMENTAL = "0", CARGO_PROFILE_DEV_DEBUG = "0" }
 run = "cargo nextest run --no-tests=pass --no-run"
 
+[tasks.deslop]
+description = "Run deslop static checks across the repository (non-compiling, fast)"
+run = "deslop check"
+
+[tasks.deslop-verbose]
+description = "Run deslop static checks with every finding expanded"
+run = "deslop check --verbose"
+
+[tasks.deslop-changed]
+description = "Run strict deslop static checks on uncommitted git changes"
+run = "deslop check --changed --strict"
+
+[tasks.deslop-gate]
+description = "Run full deslop gate verification and emit .deslop/receipt.json"
+run = "deslop gate --receipt .deslop/receipt.json"
+
+[tasks.deslop-inspect]
+description = "Inspect the latest .deslop/receipt.json gate receipt"
+run = "deslop inspect .deslop/receipt.json"
+
+[tasks.deslop-doctor]
+description = "Check installed toolchains and RUSTC_WRAPPER/cache conflicts"
+run = "deslop doctor"
+
+[tasks.deslop-deps]
+description = "Inspect Cargo.lock for duplicate crates, git sources, native TLS, and features"
+run = "deslop deps"
+
+[tasks.deslop-dsm]
+description = "Render workspace Dependency Structure Matrix (DSM) and check crate layering"
+run = "deslop dsm"
+
+[tasks.deslop-timings]
+description = "Analyze latest cargo build --timings HTML and rank slowest/duplicate crates"
+run = "deslop timings"
+
 [tasks.deslopfy]
 description = "Static quality lint check"
 run = "cargo deslopfy"
@@ -41,13 +77,21 @@ description = "RustSec advisories"
 run = "cargo audit"
 
 [tasks.gate]
-description = "fmt, check, lint, deslopfy and deny, one after the other (no live Chrome tests)"
+description = "fmt, check, lint, deny, and deslopfy (no live Chrome tests)"
 run = [
   { task = "fmt" },
   { task = "check" },
   { task = "lint" },
+  { task = "deslop" },
   { task = "deslopfy" },
   { task = "deny" },
+]
+
+[tasks.gate-release]
+description = "Full release gate for undetected-seleniumbase-rs-testing (deslop-gate + cargo audit)"
+run = [
+  { task = "deslop-gate" },
+  { task = "audit" },
 ]
 
 [tasks.nextest-gate]
