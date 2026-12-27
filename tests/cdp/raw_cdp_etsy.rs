@@ -13,9 +13,9 @@ async fn raw_cdp_etsy(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             let attempt: Result<()> = async {
                 page.goto("https://www.etsy.com/").await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
                 page.solve_captcha().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
                 let search_box = "input[data-id=\"search-query\"]";
                 if !page
                     .locator(search_box)
@@ -25,21 +25,21 @@ async fn raw_cdp_etsy(sb_cdp: SbCdp) -> Result<()> {
                     .unwrap_or(false)
                 {
                     page.goto("https://www.etsy.com/").await?;
-                    tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+                    tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
                     page.solve_captcha().await?;
-                    tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+                    tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
                 }
                 let search = "FIFA Keychains";
                 let required_text = "keychain";
                 page.locator(search_box)
                     .send_keys(&format!("{search}\n"))
                     .await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
                 page.solve_captcha().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
                 for _step in 0..15 {
                     page.scroll(Scroll::By(15.0)).await?;
-                    tokio::time::sleep(std::time::Duration::from_secs_f64(0.15)).await;
+                    tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.15)).await;
                 }
                 page.locator("button[aria-label=\"Ok\"]")
                     .click_if_visible()

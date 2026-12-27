@@ -11,7 +11,7 @@ async fn raw_iphey(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://iphey.com").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(7.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(7.0)).await;
             let trustworthy = "#hero-status";
             page.locator(trustworthy).expect().to_be_visible().await?;
             page.locator(trustworthy)
@@ -32,9 +32,9 @@ async fn raw_iphey(sb_cdp: SbCdp) -> Result<()> {
             }
             for item in &items {
                 item.flash().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             }
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             page.screenshot().await?;
             Ok(())
         })

@@ -39,7 +39,7 @@ async fn raw_drag_and_drop_2(sb_cdp: SbCdp) -> Result<()> {
                 .expect()
                 .to_be_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             Ok(())
         })
         .await
@@ -52,7 +52,7 @@ async fn raw_drag_and_drop_3(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             let url = "https://seleniumbase.io/other/drag_and_drop";
             page.goto(url).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.bring_to_front().await?;
             page.locator("#div1 img#drag1")
                 .expect()
@@ -66,7 +66,7 @@ async fn raw_drag_and_drop_3(sb_cdp: SbCdp) -> Result<()> {
                 .expect()
                 .to_be_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             Ok(())
         })
         .await
@@ -94,7 +94,7 @@ async fn raw_drag_and_drop_4(sb_cdp: SbCdp) -> Result<()> {
                 .expect()
                 .to_be_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             Ok(())
         })
         .await

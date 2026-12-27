@@ -11,9 +11,9 @@ async fn raw_wsform(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://wsform.com/demo/").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.solve_captcha().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.screenshot().await?;
             Ok(())
         })

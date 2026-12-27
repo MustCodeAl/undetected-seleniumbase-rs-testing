@@ -16,7 +16,7 @@ async fn raw_basic_sync(sb_cdp: SbCdp) -> Result<()> {
             page.locator("#password").fill("secret_pass").await?;
             page.locator("#log-in").click().await?;
             page.locator("h1").wait_for(State::Visible).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             Ok(())
         })
         .await

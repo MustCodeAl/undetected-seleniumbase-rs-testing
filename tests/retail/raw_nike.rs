@@ -11,16 +11,16 @@ async fn raw_nike(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://www.nike.com/").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
             page.locator("[data-testid=\"user-tools-container\"] search")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.5)).await;
             let search = "Nike Air Force 1";
             page.locator("input[type=\"search\"]")
                 .send_keys(search)
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(4.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(4.0)).await;
             let details = "ul[data-testid*=\"products\"] figure .details";
             let elements = page.locator(details).all_waiting().await?;
             if !elements.is_empty() {
@@ -30,7 +30,7 @@ async fn raw_nike(sb_cdp: SbCdp) -> Result<()> {
                 let text = element.text().await?;
                 println!("* {}", text);
             }
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             page.screenshot().await?;
             Ok(())
         })

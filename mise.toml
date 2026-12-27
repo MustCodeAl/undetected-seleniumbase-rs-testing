@@ -1,13 +1,13 @@
 # Tools and tasks for undetected-seleniumbase-rs-testing (https://mise.jdx.dev).
 #
 #   mise install     the toolchain below
-#   mise run gate    fmt, compile check, clippy, deslopfy, and cargo-deny
+#   mise run gate    fmt, compile check, clippy, unsloppy, and cargo-deny
 
 [tools]
 # Plain tool versions (no `[env]`, no `components` table) so mise needs no trust prompt.
-rust = "1.100"
-cargo-deny = "0.20"
-cargo-nextest = "0.9"
+rust = "1.101"
+cargo-deny = "latest"
+cargo-nextest = "latest"
 
 [tasks.fmt]
 description = "Formatting check"
@@ -28,45 +28,45 @@ description = "Compile all integration test targets via nextest (no live Chrome 
 env = { CARGO_BUILD_JOBS = "2", CARGO_INCREMENTAL = "0", CARGO_PROFILE_DEV_DEBUG = "0" }
 run = "cargo nextest run --no-tests=pass --no-run"
 
-[tasks.deslop]
-description = "Run deslop static checks across the repository (non-compiling, fast)"
-run = "deslop check"
+[tasks.unsloppy]
+description = "Run unsloppy static checks across the repository (non-compiling, fast)"
+run = "unsloppy check --verbose"
 
-[tasks.deslop-verbose]
-description = "Run deslop static checks with every finding expanded"
-run = "deslop check --verbose"
+[tasks.unsloppy-verbose]
+description = "Run unsloppy static checks with every finding expanded"
+run = "unsloppy check --verbose"
 
-[tasks.deslop-changed]
-description = "Run strict deslop static checks on uncommitted git changes"
-run = "deslop check --changed --strict"
+[tasks.unsloppy-changed]
+description = "Run strict unsloppy static checks on uncommitted git changes"
+run = "unsloppy check --changed --strict --verbose"
 
-[tasks.deslop-gate]
-description = "Run full deslop gate verification and emit .deslop/receipt.json"
-run = "deslop gate --receipt .deslop/receipt.json"
+[tasks.unsloppy-gate]
+description = "Run full unsloppy gate verification and emit .unsloppy/receipt.json"
+run = "unsloppy gate --phase post-build --receipt .unsloppy/receipt.json"
 
-[tasks.deslop-inspect]
-description = "Inspect the latest .deslop/receipt.json gate receipt"
-run = "deslop inspect .deslop/receipt.json"
+[tasks.unsloppy-inspect]
+description = "Inspect the latest .unsloppy/receipt.json gate receipt"
+run = "unsloppy inspect .unsloppy/receipt.json"
 
-[tasks.deslop-doctor]
+[tasks.unsloppy-doctor]
 description = "Check installed toolchains and RUSTC_WRAPPER/cache conflicts"
-run = "deslop doctor"
+run = "unsloppy doctor"
 
-[tasks.deslop-deps]
+[tasks.unsloppy-deps]
 description = "Inspect Cargo.lock for duplicate crates, git sources, native TLS, and features"
-run = "deslop deps"
+run = "unsloppy deps"
 
-[tasks.deslop-dsm]
+[tasks.unsloppy-dsm]
 description = "Render workspace Dependency Structure Matrix (DSM) and check crate layering"
-run = "deslop dsm"
+run = "unsloppy dsm"
 
-[tasks.deslop-timings]
+[tasks.unsloppy-timings]
 description = "Analyze latest cargo build --timings HTML and rank slowest/duplicate crates"
-run = "deslop timings"
+run = "unsloppy timings"
 
-[tasks.deslopfy]
-description = "Static quality lint check"
-run = "cargo deslopfy"
+[tasks.tokensave-sync]
+description = "Synchronize the local TokenSave code graph index"
+run = "tokensave sync"
 
 [tasks.deny]
 description = "Dependency policy (licenses, bans, advisories, sources)"
@@ -77,20 +77,19 @@ description = "RustSec advisories"
 run = "cargo audit"
 
 [tasks.gate]
-description = "fmt, check, lint, deny, and deslopfy (no live Chrome tests)"
+description = "fmt, check, lint, unsloppy, and deny (no live Chrome tests)"
 run = [
   { task = "fmt" },
   { task = "check" },
   { task = "lint" },
-  { task = "deslop" },
-  { task = "deslopfy" },
+  { task = "unsloppy" },
   { task = "deny" },
 ]
 
 [tasks.gate-release]
-description = "Full release gate for undetected-seleniumbase-rs-testing (deslop-gate + cargo audit)"
+description = "Full release gate for undetected-seleniumbase-rs-testing (unsloppy-gate + cargo audit)"
 run = [
-  { task = "deslop-gate" },
+  { task = "unsloppy-gate" },
   { task = "audit" },
 ]
 

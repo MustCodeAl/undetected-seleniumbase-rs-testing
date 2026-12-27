@@ -15,13 +15,13 @@ async fn raw_walmart_sync(sb_cdp: SbCdp) -> Result<()> {
             let search_box = "input[aria-label=\"Search\"]";
             let search = "Settlers of Catan Board Game";
             let required_text = "Catan";
-            tokio::time::sleep(std::time::Duration::from_millis(1800)).await;
+            tokio::time::sleep(tokio::time::Duration::from_millis(1800)).await;
             page.locator(search_box).click().await?;
-            tokio::time::sleep(std::time::Duration::from_millis(1200)).await;
+            tokio::time::sleep(tokio::time::Duration::from_millis(1200)).await;
             page.locator(search_box)
                 .send_keys(&format!("{search}\n"))
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.8)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.8)).await;
             page.evaluate("document.querySelectorAll('[data-testid=\"skyline-ad\"]').forEach(el => el.remove())").await?;
             page.evaluate("document.querySelectorAll('[data-testid=\"sba-container\"]').forEach(el => el.remove())").await?;
             println!("*** Walmart Search for \"{search}\":");
@@ -37,12 +37,12 @@ async fn raw_walmart_sync(sb_cdp: SbCdp) -> Result<()> {
             if is_present {
                 page.locator(pop_up).click().await?;
             }
-            tokio::time::sleep(std::time::Duration::from_millis(1200)).await;
-            page.with_timeout(std::time::Duration::from_secs(10))
+            tokio::time::sleep(tokio::time::Duration::from_millis(1200)).await;
+            page.with_timeout(tokio::time::Duration::from_secs(10))
                 .locator("[data-item-id]")
                 .wait_for(State::Visible)
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_millis(600)).await;
+            tokio::time::sleep(tokio::time::Duration::from_millis(600)).await;
             for _step in 0..10 {
                 page.scroll(Scroll::By(16.0)).await?;
             }

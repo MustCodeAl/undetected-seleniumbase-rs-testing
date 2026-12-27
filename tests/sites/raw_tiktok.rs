@@ -13,20 +13,20 @@ async fn raw_tiktok(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             page.goto("https://www.tiktok.com/@startrek?lang=en")
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
             page.locator("button[data-close-button=\"true\"]")
                 .click_if_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.3)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.3)).await;
             let text = page.locator("h2[data-e2e=\"user-bio\"]").text().await?;
             println!("*** {}", text);
             page.locator("button:contains(\"Refresh\")")
                 .click_if_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.3)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.3)).await;
             for _step in 0..33 {
                 page.scroll(Scroll::By(33.0)).await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(0.03)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.03)).await;
             }
             let items = page.locator("picture img").all_waiting().await?;
             for (index, item) in items.iter().enumerate() {
@@ -34,7 +34,7 @@ async fn raw_tiktok(sb_cdp: SbCdp) -> Result<()> {
                 println!("* {index}: {alt}");
             }
             println!("*** {} total items found!", items.len());
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.screenshot().await?;
             Ok(())
         })

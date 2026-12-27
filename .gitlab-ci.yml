@@ -23,7 +23,7 @@ stages:
   - test
 
 variables:
-  RUST_VERSION: "1.100"
+  RUST_VERSION: "1.101"
   CARGO_HOME: "${CI_PROJECT_DIR}/.cargo"
   CARGO_BUILD_JOBS: "2"
   CARGO_INCREMENTAL: "0"
@@ -35,7 +35,7 @@ variables:
   DISPLAY: ":99"
   MISE_VERSION: "v2026.12.0"
   MISE_INSTALL_PATH: /usr/local/bin/mise
-  DESLOP_VERSION: "v0.5.0"
+  UNSLOPPY_VERSION: "v0.8.0"
 
 .rules_automatic:
   - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -118,28 +118,28 @@ supply-chain:
     - mise run deny
     - mise exec -- cargo audit
 
-# Fast static Rust verification via `deslop` (built once per DESLOP_VERSION and cached).
-deslop:
+# Fast static Rust verification via `unsloppy` (built once per UNSLOPPY_VERSION and cached).
+unsloppy:
   stage: check
   image: rust:${RUST_VERSION}-bookworm
   rules:
     - !reference [.rules_automatic]
   cache:
-    key: "deslop-cli-${DESLOP_VERSION}-linux-amd64"
+    key: "unsloppy-cli-${UNSLOPPY_VERSION}-linux-amd64"
     paths:
-      - .deslop-bin/
+      - .unsloppy-bin/
       - .cargo/registry/index/
       - .cargo/registry/cache/
       - .cargo/git/db/
     when: always
   script:
     - |
-      if [ ! -x "$CI_PROJECT_DIR/.deslop-bin/bin/deslop" ] || ! "$CI_PROJECT_DIR/.deslop-bin/bin/deslop" --version | grep -q "${DESLOP_VERSION#v}"; then
-        cargo install --git https://github.com/MustCodeAl/deslop.git --tag "$DESLOP_VERSION" --locked --root "$CI_PROJECT_DIR/.deslop-bin" cli-app
+      if [ ! -x "$CI_PROJECT_DIR/.unsloppy-bin/bin/unsloppy" ] || ! "$CI_PROJECT_DIR/.unsloppy-bin/bin/unsloppy" --version | grep -q "${UNSLOPPY_VERSION#v}"; then
+        cargo install --git https://github.com/MustCodeAl/unsloppy.git --tag "$UNSLOPPY_VERSION" --locked --root "$CI_PROJECT_DIR/.unsloppy-bin" cli-app
       fi
-    - export PATH="$CI_PROJECT_DIR/.deslop-bin/bin:$PATH"
-    - deslop --version
-    - deslop check --severity error
+    - export PATH="$CI_PROJECT_DIR/.unsloppy-bin/bin:$PATH"
+    - unsloppy --version
+    - unsloppy check --severity error
 
 test:undetected:
   stage: test

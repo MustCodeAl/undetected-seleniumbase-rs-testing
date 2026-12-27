@@ -11,9 +11,9 @@ async fn raw_gitlab(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://gitlab.com/users/sign_in").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             page.solve_captcha().await?;
-            page.with_timeout(std::time::Duration::from_secs(3))
+            page.with_timeout(tokio::time::Duration::from_secs(3))
                 .locator("[for=\"user_login\"]")
                 .expect()
                 .to_contain_text("Username")
@@ -27,7 +27,7 @@ async fn raw_gitlab(sb_cdp: SbCdp) -> Result<()> {
             page.post_message(
                 "SeleniumBase wasn't detected",
                 &seleniumbase_rs::sb_cdp::MessageOptions {
-                    duration: std::time::Duration::from_secs(4),
+                    duration: tokio::time::Duration::from_secs(4),
                     ..seleniumbase_rs::sb_cdp::MessageOptions::default()
                 },
             )

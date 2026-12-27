@@ -16,7 +16,7 @@ async fn raw_turnstile(sb: Sb) -> Result<()> {
         sb.set_messenger_theme(seleniumbase_rs::sb_cdp::MessengerLocation::TopLeft)
             .await?;
         sb.post_message("SeleniumBase wasn't detected")
-            .duration(std::time::Duration::from_secs(3))
+            .duration(tokio::time::Duration::from_secs(3))
             .await?;
         sb.save_screenshot_to_logs().await?;
         Ok(())

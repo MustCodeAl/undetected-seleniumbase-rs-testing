@@ -12,9 +12,9 @@ async fn raw_consultapublica(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             let url = "https://consultapublica.tjpb.jus.br/pje/ConsultaPublica/listView.seam";
             page.goto(url).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.solve_captcha().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.screenshot().await?;
             Ok(())
         })

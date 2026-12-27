@@ -12,7 +12,7 @@ async fn raw_chatgpt(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://chatgpt.com/").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             let close_1 = "button[aria-label=\"Close dialog\"]";
             let close_2 = "button[data-testid=\"close-button\"]";
             page.locator(close_1).click_if_visible().await?;
@@ -25,7 +25,7 @@ async fn raw_chatgpt(sb_cdp: SbCdp) -> Result<()> {
                 .click()
                 .await?;
             println!("*** Input for ChatGPT: ***\n\"{query}\"");
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             let _ = page
                 .locator("button[data-testid=\"stop-button\"]")
                 .wait_for(State::Hidden)
@@ -35,7 +35,7 @@ async fn raw_chatgpt(sb_cdp: SbCdp) -> Result<()> {
             );
             let soup = chat.text().await?.trim().replace("\n\n\n", "\n\n");
             println!("*** Response from ChatGPT: ***\n{soup}");
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.screenshot().await?;
             Ok(())
         })

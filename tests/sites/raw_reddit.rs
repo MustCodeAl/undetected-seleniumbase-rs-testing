@@ -17,7 +17,7 @@ async fn raw_reddit(sb_cdp: SbCdp) -> Result<()> {
             page.locator(post_title).wait_for(State::Visible).await?;
             for _step in 0..8 {
                 page.scroll(Scroll::By(25.0)).await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             }
             let posts = page.locator(post_title).all_waiting().await?;
             println!("*** Reddit Posts for \"{}\":", search);

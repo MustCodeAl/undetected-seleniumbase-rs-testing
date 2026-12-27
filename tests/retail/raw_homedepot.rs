@@ -12,27 +12,27 @@ async fn raw_homedepot(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://www.homedepot.com/").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.5)).await;
             page.locator("[data-testid=\"CloseIcon\"]")
-                .click_if_visible_with_timeout(std::time::Duration::from_secs(3))
+                .click_if_visible_with_timeout(tokio::time::Duration::from_secs(3))
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.2)).await;
             let search_box = "input#typeahead-search-field-input";
             let search = "Computer Chair";
             let category = "Gaming Chairs";
             let required_text = "Chair";
             page.locator(search_box).click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.8)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.8)).await;
             page.locator(search_box).send_keys(search).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.6)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.6)).await;
             page.locator("button#typeahead-search-icon-button")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.8)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.8)).await;
             page.locator(format!("a[aria-label=\"{}\"]", category))
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.8)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.8)).await;
             println!("*** Home Depot Search for \"{}\":", search);
             println!("    (Results must contain \"{}\".)", required_text);
             let mut unique_item_text: Vec<String> = Vec::new();

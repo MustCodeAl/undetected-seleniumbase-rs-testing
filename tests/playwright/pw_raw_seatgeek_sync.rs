@@ -15,12 +15,12 @@ async fn raw_seatgeek_sync(sb_cdp: SbCdp) -> Result<()> {
             let attempt: Result<()> = async {
                 let input_field = "input[name=\"search\"]";
                 page.locator(input_field).wait_for(State::Visible).await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(1.6)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.6)).await;
                 let query = "Jerry Seinfeld";
                 page.locator(input_field).send_keys(query).await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(1.6)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.6)).await;
                 page.locator("li#active-result-item").click().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(4.2)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(4.2)).await;
                 println!("*** SeatGeek Search for \"{}\":", query);
                 let items = page.locator("[data-testid=\"listing-item\"]");
                 let count = items.count().await.unwrap_or(0);

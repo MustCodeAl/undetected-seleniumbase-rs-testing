@@ -11,21 +11,21 @@ async fn raw_gas_records(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             let url = "https://www.gassaferegister.co.uk/gas-safety/gas-safety-certificates-records/building-regulations-certificate/order-replacement-building-regulations-certificate/";
             page.goto(url).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.6)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.6)).await;
             page.solve_captcha().await?;
             page.locator("#SearchTerm").wait_for(State::Visible).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.4)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.4)).await;
             let allow_cookies = "button:contains(\"Allow all cookies\")";
             page.locator(allow_cookies)
-                .click_if_visible_with_timeout(std::time::Duration::from_secs(3))
+                .click_if_visible_with_timeout(tokio::time::Duration::from_secs(3))
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("#SearchTerm").send_keys("Hydrogen").await?;
             page.locator(allow_cookies)
-                .click_if_visible_with_timeout(std::time::Duration::from_secs(1))
+                .click_if_visible_with_timeout(tokio::time::Duration::from_secs(1))
                 .await?;
             page.locator("button.search-button").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             let results = page.locator("div.search-result").all_waiting().await?;
             for result in &results {
                 let text = result.text().await?;
@@ -33,7 +33,7 @@ async fn raw_gas_records(sb_cdp: SbCdp) -> Result<()> {
                 println!("{text}\n");
             }
             page.scroll(Scroll::Bottom).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.screenshot().await?;
             Ok(())
         })

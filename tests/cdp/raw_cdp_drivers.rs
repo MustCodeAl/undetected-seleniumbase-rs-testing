@@ -15,7 +15,7 @@ async fn raw_cdp_drivers(sb_cdp: SbCdp) -> Result<()> {
             let url2 = "https://seleniumbase.io/hobbit/login";
             let driver2 = page.browser().new_page().await?;
             driver2.goto(url2).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             let page = page.browser().default_page().await?;
             page.expect().to_contain_url("antibot").await?;
             println!("{}", page.url().await?);
@@ -26,13 +26,13 @@ async fn raw_cdp_drivers(sb_cdp: SbCdp) -> Result<()> {
                 .type_text("secret_pass")
                 .await?;
             page.locator("button").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("a#log-in").click().await?;
             page.locator("h1")
                 .expect()
                 .to_contain_text("Welcome!")
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             let page = driver2;
             page.expect().to_contain_url("hobbit").await?;
             println!("{}", page.url().await?);
@@ -42,7 +42,7 @@ async fn raw_cdp_drivers(sb_cdp: SbCdp) -> Result<()> {
                 .to_contain_text("Welcome to Middle Earth!")
                 .await?;
             page.locator("img").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.screenshot().await?;
             Ok(())
         })

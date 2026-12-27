@@ -12,9 +12,9 @@ async fn raw_indeed(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://www.indeed.com/companies/search").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.solve_captcha().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             let search_box = "input#company-search";
             if !page
                 .locator(search_box)
@@ -24,7 +24,7 @@ async fn raw_indeed(sb_cdp: SbCdp) -> Result<()> {
                 .unwrap_or(false)
             {
                 page.solve_captcha().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             }
             if !page
                 .locator(search_box)
@@ -34,7 +34,7 @@ async fn raw_indeed(sb_cdp: SbCdp) -> Result<()> {
                 .unwrap_or(false)
             {
                 page.solve_captcha().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             }
             if !page
                 .locator(search_box)
@@ -44,7 +44,7 @@ async fn raw_indeed(sb_cdp: SbCdp) -> Result<()> {
                 .unwrap_or(false)
             {
                 page.solve_captcha().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             }
             let company = "NASA Jet Propulsion Laboratory";
             let attempt: Result<()> = async {
@@ -58,14 +58,14 @@ async fn raw_indeed(sb_cdp: SbCdp) -> Result<()> {
                 let _pdf = page.pdf().await?;
                 attempt?;
             }
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.1)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.1)).await;
             page.locator(search_box).send_keys(company).await?;
             page.locator("button[type=\"submit\"]").click().await?;
             page.locator(format!("a:contains(\"{company}\")"))
                 .click()
                 .await?;
             let name_header = "div[itemprop=\"name\"]";
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             if !page
                 .locator(name_header)
                 .count()
@@ -73,19 +73,19 @@ async fn raw_indeed(sb_cdp: SbCdp) -> Result<()> {
                 .map(|c| c > 0)
                 .unwrap_or(false)
             {
-                tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
                 page.solve_captcha().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             }
             page.locator(name_header).flash().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("h2:contains(\"About the company\")")
                 .flash()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             for _step in 0..10 {
                 page.scroll(Scroll::By(12.0)).await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(0.14)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.14)).await;
             }
             let info = page.locator("[data-testid=\"AboutSection-section\"]");
             let soup = info.text().await?.trim().replace("\n:", ":");

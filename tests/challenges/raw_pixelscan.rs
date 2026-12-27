@@ -19,7 +19,7 @@ async fn raw_pixelscan(sb_cdp: SbCdp) -> Result<()> {
                 "document.querySelectorAll('pxlscn-dynamic-ad').forEach(el => el.remove())",
             )
             .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.8)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.8)).await;
             page.locator("pxlscn-bot-detection")
                 .expect()
                 .to_contain_text("No automated behavior")
@@ -32,7 +32,7 @@ async fn raw_pixelscan(sb_cdp: SbCdp) -> Result<()> {
                 .expect()
                 .to_contain_text("consistent")
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.5)).await;
             page.locator("span.status-success").flash().await?;
             page.locator("pxlscn-fingerprint-masking p").flash().await?;
             page.locator("pxlscn-bot-detection p").flash().await?;

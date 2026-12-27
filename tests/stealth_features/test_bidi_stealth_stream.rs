@@ -15,7 +15,7 @@ async fn test_bidi_stealth_stream(sb_cdp: SbCdp) -> Result<()> {
             page.goto("https://nowsecure.nl").await?;
 
             if let Ok(Some(event)) =
-                tokio::time::timeout(std::time::Duration::from_secs(5), events.next()).await
+                tokio::time::timeout(tokio::time::Duration::from_secs(5), events.next()).await
             {
                 assert!(!event.method.is_empty());
             }
