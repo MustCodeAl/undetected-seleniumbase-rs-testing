@@ -37,11 +37,11 @@ async fn raw_xhr_sb(sb_cdp: SbCdp) -> Result<()> {
                 }
             });
             page.goto("https://learn.microsoft.com/en-us/").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             for _step in 0..10 {
                 page.scroll(Scroll::By(8.0)).await?;
             }
-            tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs(2)).await;
             let mut xhr_responses = Vec::new();
             while let Ok(url) = receiver.try_recv() {
                 xhr_responses.push(url);

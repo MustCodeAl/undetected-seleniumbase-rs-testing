@@ -17,7 +17,7 @@ async fn raw_nike_sync(sb_cdp: SbCdp) -> Result<()> {
                     .await?;
                 let search = "Pegasus";
                 page.locator("input[type=\"search\"]").fill(search).await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(4.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(4.0)).await;
                 let details = "ul[data-testid*=\"products\"] figure .details";
                 let items = page.locator(details);
                 let count = items.count().await.unwrap_or(0);

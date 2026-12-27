@@ -15,18 +15,18 @@ async fn raw_footlocker_sync(sb_cdp: SbCdp) -> Result<()> {
                 page.goto("https://www.footlocker.com/").await?;
                 let input_field = "input[name=\"query\"]";
                 page.locator(input_field).wait_for(State::Visible).await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(1.5)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.5)).await;
                 page.locator("button[id*=\"Agree\"]")
                     .click_if_visible()
                     .await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(1.2)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.2)).await;
                 page.locator(input_field).click().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(0.5)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.5)).await;
                 let search = "Nike Shoes";
                 page.locator(input_field).send_keys(search).await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(1.2)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.2)).await;
                 page.locator("ul[id*=\"typeahead\"] li div").click().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(3.5)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.5)).await;
                 let elements = page.locator("a.ProductCard-link").all_waiting().await?;
                 if !elements.is_empty() {
                     println!("**** Found results for \"{}\": ****", search);
@@ -36,7 +36,7 @@ async fn raw_footlocker_sync(sb_cdp: SbCdp) -> Result<()> {
                     let text = element.text().await?;
                     println!("* {}", text);
                 }
-                tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
                 Ok(())
             }
             .await;

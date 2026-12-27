@@ -13,17 +13,17 @@ async fn raw_nordstrom_sync(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             let attempt: Result<()> = async {
                 page.goto("https://www.nordstrom.com/").await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
                 page.locator("input#keyword-search-input").click().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(0.8)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.8)).await;
                 let search = "cocktail dresses for women teal";
                 page.locator("input#keyword-search-input")
                     .send_keys(&format!("{}\n", search))
                     .await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(2.2)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.2)).await;
                 for _i in 0..17 {
                     page.scroll(Scroll::By(16.0)).await?;
-                    tokio::time::sleep(std::time::Duration::from_secs_f64(0.14)).await;
+                    tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.14)).await;
                 }
                 println!("*** Nordstrom Search for \"{search}\":");
                 let mut unique_item_text: Vec<String> = Vec::new();

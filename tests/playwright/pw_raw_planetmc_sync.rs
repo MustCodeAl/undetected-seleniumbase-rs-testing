@@ -14,12 +14,12 @@ async fn raw_planetmc_sync(sb_cdp: SbCdp) -> Result<()> {
             let attempt: Result<()> = async {
                 page.goto("https://www.planetminecraft.com/account/sign_in/")
                     .await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
                 page.solve_captcha().await?;
                 page.locator("input[disabled]")
                     .wait_for(State::Absent)
                     .await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
                 Ok(())
             }
             .await;

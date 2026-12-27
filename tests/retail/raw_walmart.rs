@@ -11,7 +11,7 @@ async fn raw_walmart(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://www.walmart.com/").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.2)).await;
             let continue_button = "button:contains(\"Continue shopping\")";
             let is_present = page
                 .locator(continue_button)
@@ -21,16 +21,16 @@ async fn raw_walmart(sb_cdp: SbCdp) -> Result<()> {
                 .unwrap_or(false);
             if is_present {
                 page.locator(continue_button).click().await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(0.6)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.6)).await;
             }
             page.locator("input[aria-label=\"Search\"]").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.2)).await;
             let search = "Settlers of Catan Board Game";
             let required_text = "Catan";
             page.locator("input[aria-label=\"Search\"]")
                 .send_keys(&format!("{search}\n"))
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.8)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.8)).await;
             page.evaluate("document.querySelectorAll('[data-testid=\"skyline-ad\"]').forEach(el => el.remove())").await?;
             page.evaluate("document.querySelectorAll('[data-testid=\"sba-container\"]').forEach(el => el.remove())").await?;
             println!("*** Walmart Search for \"{search}\":");

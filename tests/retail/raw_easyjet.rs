@@ -11,45 +11,45 @@ async fn raw_easyjet(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://www.easyjet.com/en/").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.8)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.8)).await;
             page.locator("button#ensRejectAds")
-                .click_if_visible_with_timeout(std::time::Duration::from_secs(2))
+                .click_if_visible_with_timeout(tokio::time::Duration::from_secs(2))
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("input[name=\"from\"]").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("input[name=\"from\"]")
                 .type_text("London Gatwick")
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("span[data-testid=\"airport-name\"]")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("input[name=\"to\"]")
                 .type_text("Paris")
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("span[data-testid=\"airport-name\"]")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("input[name=\"when\"]").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("[data-testid=\"month\"]:last-of-type [aria-disabled=\"false\"]")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("[data-testid=\"month\"]:last-of-type [aria-disabled=\"false\"]")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("button[data-testid=\"submit\"]")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(4.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(4.0)).await;
             page.bring_to_front().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             for tab in page.browser().pages().await? {
                 tab.locator("button#ensCloseBanner")
                     .click_if_visible()

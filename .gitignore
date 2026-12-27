@@ -5,3 +5,7 @@ latest_logs/
 /.mise/
 /.cargo/
 /.cargo-audit/
+.unsloppy/
+.unsloppy-bin/
+.deslop/
+downloaded_files/

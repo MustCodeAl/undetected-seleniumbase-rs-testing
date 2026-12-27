@@ -11,12 +11,12 @@ async fn raw_cdp(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             let url = "https://www.priceline.com/";
             page.goto(url).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
             page.evaluate("document.querySelectorAll('a[target]').forEach(el => el.setAttribute('target', '_self'))").await?;
             page.locator("#link_header_nav_experiences").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.5)).await;
             page.evaluate("document.querySelectorAll('msm-cookie-banner').forEach(el => el.remove())").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.5)).await;
             let location = "Amsterdam";
             let where_to = "div[data-automation*=\"experiences\"] input";
             let button = "button[data-automation*=\"experiences-search\"]";
@@ -26,14 +26,14 @@ async fn raw_cdp(sb_cdp: SbCdp) -> Result<()> {
                 .await?;
             page.locator(where_to).click().await?;
             page.locator(where_to).send_keys(location).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator(button).click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             println!("{}", page.title().await?);
             println!("************");
             for _step in 0..8 {
                 page.scroll(Scroll::By(50.0)).await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             }
             let cards = page
                 .locator("span[data-automation*=\"product-list-card\"]")

@@ -27,16 +27,16 @@ async fn raw_res_nike(sb_cdp: SbCdp) -> Result<()> {
                     }
                 }
             });
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
             page.locator("[data-testid=\"user-tools-container\"] search")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.5)).await;
             let search = "Nike Air Force 1";
             page.locator("input[type=\"search\"]")
                 .send_keys(search)
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(4.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(4.0)).await;
             let elements = page
                 .locator("ul[data-testid*=\"products\"] figure .details")
                 .all_waiting()

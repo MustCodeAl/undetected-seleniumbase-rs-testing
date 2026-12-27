@@ -11,26 +11,26 @@ async fn raw_bestwestern(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://www.bestwestern.com/en_US.html").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.locator(".onetrust-close-btn-handler")
                 .click_if_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("input#destination-input").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             let location = "Palm Springs, CA, USA";
             page.locator("input#destination-input")
                 .send_keys(location)
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("ul#google-suggestions li").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("button#btn-modify-stay-update")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(4.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(4.0)).await;
             page.locator("label#available-label").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
             println!("Best Western Hotels in {location}:");
             let summary_details = page.locator("#summary-details-column").text().await?;
             let dates = summary_details

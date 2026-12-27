@@ -11,15 +11,15 @@ async fn raw_upwork_cdp_mode(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://www.upwork.com/nx/search/jobs/").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             page.solve_captcha().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("input[type=\"search\"]").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("input[type=\"search\"]")
                 .send_keys("WordPress\n")
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             let text = page.locator("[data-test=\"JobsList\"]").text().await?;
             println!("{}", text);
             page.screenshot().await?;

@@ -14,24 +14,24 @@ async fn raw_handle_alerts(sb_cdp: SbCdp) -> Result<()> {
             page.locator("button[onclick=\"jsAlert()\"]")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.keyboard().press(Key::Enter).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("button[onclick=\"jsConfirm()\"]")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.keyboard().press(Key::Escape).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("button[onclick=\"jsPrompt()\"]")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.keyboard()
                 .type_text("Here is my prompt answer")
                 .await?;
             page.keyboard().press(Key::Enter).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             Ok(())
         })
         .await

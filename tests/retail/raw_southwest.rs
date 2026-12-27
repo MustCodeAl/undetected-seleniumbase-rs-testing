@@ -12,48 +12,48 @@ async fn raw_southwest(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://www.southwest.com/air/booking/").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.8)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.8)).await;
             let origin = "BOS";
             let destination = "MDW";
             page.locator("button#onetrust-accept-btn-handler")
                 .click_if_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.5)).await;
             page.locator("input#originationAirportCode").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             page.locator("input#originationAirportCode").clear().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             page.keyboard().type_text(" ").await?;
             page.keyboard().press(Key::Enter).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.5)).await;
             page.locator("input#originationAirportCode").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.4)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.4)).await;
             page.keyboard().type_text(origin).await?;
             page.keyboard().press(Key::Enter).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.4)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.4)).await;
             page.locator("h1").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.3)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.3)).await;
             page.locator("input#destinationAirportCode").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             page.locator("input#destinationAirportCode").clear().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             page.keyboard().type_text(destination).await?;
             page.keyboard().press(Key::Enter).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.4)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.4)).await;
             page.locator("h1").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             page.locator("button#onetrust-accept-btn-handler")
                 .click_if_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.1)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.1)).await;
             page.locator("form button[data-test=\"submitField\"]")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
             page.locator("button[aria-labelledby*=\"nearby-airport-drawer-\"]")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(4.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(4.0)).await;
             let day = page
                 .locator("[aria-current=\"true\"] span[class*=\"cal\"]")
                 .text()

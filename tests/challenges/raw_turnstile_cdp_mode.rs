@@ -12,7 +12,7 @@ async fn raw_turnstile_cdp_mode(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             page.goto("https://seleniumbase.io/apps/turnstile").await?;
             page.solve_captcha().await?;
-            page.with_timeout(std::time::Duration::from_secs(3))
+            page.with_timeout(tokio::time::Duration::from_secs(3))
                 .locator("img#captcha-success")
                 .expect()
                 .to_be_visible()
@@ -22,7 +22,7 @@ async fn raw_turnstile_cdp_mode(sb_cdp: SbCdp) -> Result<()> {
             page.post_message(
                 "SeleniumBase wasn't detected",
                 &seleniumbase_rs::sb_cdp::MessageOptions {
-                    duration: std::time::Duration::from_secs(3),
+                    duration: tokio::time::Duration::from_secs(3),
                     ..seleniumbase_rs::sb_cdp::MessageOptions::default()
                 },
             )

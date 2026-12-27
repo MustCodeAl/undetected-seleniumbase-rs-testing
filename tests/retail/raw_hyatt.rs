@@ -11,32 +11,32 @@ async fn raw_hyatt(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             page.goto("https://www.hyatt.com/").await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.6)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.6)).await;
             page.locator("button[aria-label=\"Close\"]")
                 .click_if_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.1)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.1)).await;
             page.locator("#onetrust-reject-all-handler")
                 .click_if_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.2)).await;
             let location = "Anaheim, CA, USA";
             page.locator("input[id=\"search-term\"]")
                 .type_text(location)
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.2)).await;
             page.locator("li[data-js=\"suggestion\"]").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.6)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.6)).await;
             page.locator("button[aria-label=\"Close\"]")
                 .click_if_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.8)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.8)).await;
             page.locator("button.be-button-shop").click().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             page.locator("[label=\"Find Hotels\"]")
                 .click_if_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(5.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(5.5)).await;
             let card_info = "div[data-booking-status=\"BOOKABLE\"] [class*=\"HotelCard_info\"]";
             let hotels = page.locator(card_info).all_waiting().await?;
             println!("Hyatt Hotels in {}:", location);

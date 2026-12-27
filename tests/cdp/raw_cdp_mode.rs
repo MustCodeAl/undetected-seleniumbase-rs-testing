@@ -14,7 +14,7 @@ async fn raw_cdp_mode(sb_cdp: SbCdp) -> Result<()> {
                     .expect()
                     .to_be_visible()
                     .await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
                 page.goto("https://bot.sannysoft.com/").await?;
                 page.locator(".passed").expect().to_be_visible().await?;
                 page.locator(".failed")
@@ -22,7 +22,7 @@ async fn raw_cdp_mode(sb_cdp: SbCdp) -> Result<()> {
                     .not()
                     .to_be_visible()
                     .await?;
-                tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
                 page.goto("https://www.planetminecraft.com/account").await?;
                 page.locator("[name=\"email\"]")
                     .type_text("Name123")
@@ -42,7 +42,7 @@ async fn raw_cdp_mode(sb_cdp: SbCdp) -> Result<()> {
                     .await?;
                 page.screenshot().await?;
                 println!("All stealth tests passed successfully!");
-                tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+                tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
                 Ok(())
             }
             .await;

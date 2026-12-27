@@ -12,9 +12,9 @@ async fn raw_bing_cap_sync(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             page.goto("https://www.bing.com/turing/captcha/challenge")
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.solve_captcha().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(3.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             Ok(())
         })
         .await

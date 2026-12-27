@@ -23,7 +23,7 @@ async fn raw_res_sb(sb_cdp: SbCdp) -> Result<()> {
             });
             let url = "https://seleniumbase.io/apps/calculator";
             page.goto(url).await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(1.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
             Ok(())
         })
         .await

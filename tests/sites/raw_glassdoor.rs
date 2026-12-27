@@ -12,9 +12,9 @@ async fn raw_glassdoor(sb_cdp: SbCdp) -> Result<()> {
         .run(async |page| {
             page.goto("https://www.glassdoor.com/Reviews/index.htm")
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.2)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.2)).await;
             page.solve_captcha().await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.6)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.6)).await;
             page.locator("[data-test=\"global-nav-glassdoor-logo\"]")
                 .flash()
                 .await?;
@@ -33,15 +33,15 @@ async fn raw_glassdoor(sb_cdp: SbCdp) -> Result<()> {
             page.locator("#employer-autocomplete")
                 .send_keys("NASA Goddard\n")
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(0.5)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.5)).await;
             page.locator("button[data-role-variant=\"primary\"] span:contains(\"Search\")")
                 .click()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             page.locator("[aria-label*=\"NASA\"] img")
                 .click_if_visible()
                 .await?;
-            tokio::time::sleep(std::time::Duration::from_secs_f64(2.0)).await;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             println!("{}", page.title().await?);
             println!("Bypassed anti-bot defenses!");
             let _pdf = page.pdf().await?;
