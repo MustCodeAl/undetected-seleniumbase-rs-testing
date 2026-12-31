@@ -2,7 +2,7 @@
 
 use seleniumbase_rs::sb_cdp::{Scroll, State};
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -20,6 +20,11 @@ async fn raw_reddit(sb_cdp: SbCdp) -> Result<()> {
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             }
             let posts = page.locator(post_title).all_waiting().await?;
+            if posts.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(format!(
+                    "expected at least one Reddit post for '{search}'"
+                )));
+            }
             println!("*** Reddit Posts for \"{search}\":");
             for post in &posts {
                 let text = post.text().await?;

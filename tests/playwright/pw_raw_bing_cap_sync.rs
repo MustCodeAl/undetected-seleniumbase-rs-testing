@@ -3,7 +3,7 @@
 //! without a window.
 
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -15,6 +15,16 @@ async fn raw_bing_cap_sync(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.solve_captcha().await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
+            let body = page.locator("body").text().await?;
+            let lower = body.to_ascii_lowercase();
+            if body.trim().is_empty()
+                || lower.contains("one last step")
+                || lower.contains("please solve the challenge")
+            {
+                return Err(SeleniumBaseError::assertion_failed(format!(
+                    "Bing page remained empty or blocked on challenge wall: {body}"
+                )));
+            }
             Ok(())
         })
         .await

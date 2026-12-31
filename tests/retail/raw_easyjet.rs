@@ -3,7 +3,7 @@
 //! without a window.
 
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -59,11 +59,13 @@ async fn raw_easyjet(sb_cdp: SbCdp) -> Result<()> {
                 .locator("div[class*=\"FlightGridLayout_column\"]")
                 .all_waiting()
                 .await?;
+            let mut rendered_days = 0_usize;
             for day in &days {
                 let text = day.text().await?;
                 if text.trim().is_empty() {
                     continue;
                 }
+                rendered_days += 1;
                 let header = text.split('\n').take(2).collect::<Vec<_>>().join(" ");
                 println!("**** {header} ****");
                 let fares = day.locator("button[class*=\"flightDet\"]").all().await?;
@@ -73,6 +75,11 @@ async fn raw_easyjet(sb_cdp: SbCdp) -> Result<()> {
                 for fare in &fares {
                     println!("{}", fare.text().await?);
                 }
+            }
+            if rendered_days == 0 {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "expected at least one non-empty EasyJet flight day column",
+                ));
             }
             page.screenshot().await?;
             Ok(())

@@ -3,7 +3,7 @@
 //! without a window.
 
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -19,19 +19,21 @@ async fn raw_nike_sync(sb_cdp: SbCdp) -> Result<()> {
                 page.locator("input[type=\"search\"]").fill(search).await?;
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(4.0)).await;
                 let details = "ul[data-testid*=\"products\"] figure .details";
-                let items = page.locator(details);
-                let count = items.count().await.unwrap_or(0);
-                if count > 0 {
-                    println!("**** Found results for \"{search}\": ****");
+                let items = page.locator(details).all_waiting().await?;
+                if items.is_empty() {
+                    return Err(SeleniumBaseError::assertion_failed(format!(
+                        "expected at least one Nike product result for '{search}'"
+                    )));
                 }
-                for _i in 0..count {}
+                println!("**** Found results for \"{search}\": ****");
+                for item in &items {
+                    let text = item.text().await?;
+                    println!("* {text}");
+                }
                 Ok(())
             }
             .await;
-            if let Err(err) = &attempt {
-                println!("{err}");
-            }
-            Ok(())
+            attempt
         })
         .await
 }

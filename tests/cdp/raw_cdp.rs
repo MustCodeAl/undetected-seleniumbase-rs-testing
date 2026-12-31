@@ -2,7 +2,7 @@
 
 use seleniumbase_rs::sb_cdp::Scroll;
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -39,6 +39,11 @@ async fn raw_cdp(sb_cdp: SbCdp) -> Result<()> {
                 .locator("span[data-automation*=\"product-list-card\"]")
                 .all_waiting()
                 .await?;
+            if cards.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(format!(
+                    "expected at least one Priceline experience card for '{location}'"
+                )));
+            }
             for card in &cards {
                 let text = card.text().await?;
                 println!("* {text}");

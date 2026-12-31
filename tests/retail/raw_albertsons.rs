@@ -3,7 +3,7 @@
 //! without a window.
 
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -52,6 +52,11 @@ async fn raw_albertsons(sb_cdp: SbCdp) -> Result<()> {
                         println!("* {text_3}");
                     }
                 }
+            }
+            if unique_item_text.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(format!(
+                    "expected at least one Albertsons recipe containing '{required_text}'"
+                )));
             }
             page.screenshot().await?;
             Ok(())

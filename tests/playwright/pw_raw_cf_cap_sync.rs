@@ -14,6 +14,10 @@ async fn raw_cf_cap_sync(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.solve_captcha().await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
+            page.locator("#email, input[type=\"email\"], input[name=\"email\"]")
+                .expect()
+                .to_be_visible()
+                .await?;
             Ok(())
         })
         .await

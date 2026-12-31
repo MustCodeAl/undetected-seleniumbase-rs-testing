@@ -1717,7 +1717,7 @@ dependencies = [
 [[package]]
 name = "seleniumbase-rs"
 version = "0.20.0"
-source = "git+https://github.com/MustCodeAl/seleniumbase-rs?rev=bb73c6e5280826cdf484a7fd0fc6cb501fa0dcc3#bb73c6e5280826cdf484a7fd0fc6cb501fa0dcc3"
+source = "git+https://github.com/MustCodeAl/seleniumbase-rs?rev=2dfe48878485c15461ca0a1cbe38201cd37d7416#2dfe48878485c15461ca0a1cbe38201cd37d7416"
 dependencies = [
  "anstream",
  "argon2",
@@ -1769,7 +1769,7 @@ source = "git+https://github.com/MustCodeAl/seleniumbase-rs-plugins?rev=e520df13
 [[package]]
 name = "seleniumbase-rs-converter"
 version = "0.20.0"
-source = "git+https://github.com/MustCodeAl/seleniumbase-rs?rev=bb73c6e5280826cdf484a7fd0fc6cb501fa0dcc3#bb73c6e5280826cdf484a7fd0fc6cb501fa0dcc3"
+source = "git+https://github.com/MustCodeAl/seleniumbase-rs?rev=2dfe48878485c15461ca0a1cbe38201cd37d7416#2dfe48878485c15461ca0a1cbe38201cd37d7416"
 dependencies = [
  "serde",
  "serde_json",

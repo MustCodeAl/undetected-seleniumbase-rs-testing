@@ -3,7 +3,7 @@
 //! without a window.
 
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -18,7 +18,7 @@ async fn raw_glassdoor(sb_cdp: SbCdp) -> Result<()> {
             page.locator("[data-test=\"global-nav-glassdoor-logo\"]")
                 .flash()
                 .await?;
-            page.locator("[data-test=\"site-header-companies\"]")
+            page.locator("[data-test=\"site-header-research-companies\"]")
                 .flash()
                 .await?;
             page.locator("[data-test=\"search-button\"]")
@@ -27,22 +27,25 @@ async fn raw_glassdoor(sb_cdp: SbCdp) -> Result<()> {
             page.locator("[data-test=\"sign-in-button\"]")
                 .flash()
                 .await?;
-            page.locator("[data-test=\"company-search-autocomplete\"]")
-                .flash()
-                .await?;
-            page.locator("#employer-autocomplete")
+            let employer_input = "[data-test=\"company-index-search-employer-input\"]";
+            page.locator(employer_input).flash().await?;
+            page.locator(employer_input)
                 .send_keys("NASA Goddard\n")
                 .await?;
-            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.5)).await;
-            page.locator("button[data-role-variant=\"primary\"] span:contains(\"Search\")")
-                .click()
-                .await?;
+            tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
+            page.locator("[role=\"option\"]").click_if_visible().await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             page.locator("[aria-label*=\"NASA\"] img")
                 .click_if_visible()
                 .await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
-            println!("{}", page.title().await?);
+            let title = page.title().await?;
+            if title.trim().is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "expected non-empty Glassdoor page title",
+                ));
+            }
+            println!("{title}");
             println!("Bypassed anti-bot defenses!");
             let _pdf = page.pdf().await?;
             let _page_source = page.content().await?;

@@ -3,7 +3,7 @@
 //! without a window.
 
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -46,7 +46,9 @@ async fn raw_hyatt(sb_cdp: SbCdp) -> Result<()> {
                 .await?;
             println!("({text})");
             if hotels.is_empty() {
-                println!("No availability over the selected dates!");
+                return Err(SeleniumBaseError::assertion_failed(format!(
+                    "expected at least one bookable Hyatt hotel for '{location}'"
+                )));
             }
             for hotel in &hotels {
                 let text_2 = hotel.text().await?;

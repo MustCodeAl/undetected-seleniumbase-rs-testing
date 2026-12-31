@@ -4,7 +4,7 @@
 
 use seleniumbase_rs::sb_cdp::Scroll;
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -19,6 +19,11 @@ async fn raw_tiktok(sb_cdp: SbCdp) -> Result<()> {
                 .await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.3)).await;
             let text = page.locator("h2[data-e2e=\"user-bio\"]").text().await?;
+            if text.trim().is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "expected non-empty TikTok user bio",
+                ));
+            }
             println!("*** {text}");
             page.locator("button:contains(\"Refresh\")")
                 .click_if_visible()
@@ -29,6 +34,11 @@ async fn raw_tiktok(sb_cdp: SbCdp) -> Result<()> {
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.03)).await;
             }
             let items = page.locator("picture img").all_waiting().await?;
+            if items.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "expected at least one TikTok profile image item",
+                ));
+            }
             for (index, item) in items.iter().enumerate() {
                 let alt = item.attribute("alt").await?.unwrap_or_default();
                 println!("* {index}: {alt}");
