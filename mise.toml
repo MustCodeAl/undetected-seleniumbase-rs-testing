@@ -15,17 +15,17 @@ run = "cargo fmt --all -- --check"
 
 [tasks.check]
 description = "Compile check across all integration test targets"
-env = { CARGO_BUILD_JOBS = "2", CARGO_INCREMENTAL = "0", CARGO_PROFILE_DEV_DEBUG = "0" }
+env = { CARGO_BUILD_JOBS = "2", CARGO_PROFILE_DEV_DEBUG = "0" }
 run = "cargo check --tests"
 
 [tasks.lint]
 description = "Clippy across all integration test targets (-D warnings)"
-env = { CARGO_BUILD_JOBS = "2", CARGO_INCREMENTAL = "0", CARGO_PROFILE_DEV_DEBUG = "0" }
+env = { CARGO_BUILD_JOBS = "2", CARGO_PROFILE_DEV_DEBUG = "0" }
 run = "cargo clippy --tests -- -D warnings"
 
 [tasks.nextest]
 description = "Compile all integration test targets via nextest (no live Chrome site tests)"
-env = { CARGO_BUILD_JOBS = "2", CARGO_INCREMENTAL = "0", CARGO_PROFILE_DEV_DEBUG = "0" }
+env = { CARGO_BUILD_JOBS = "2", CARGO_PROFILE_DEV_DEBUG = "0" }
 run = "cargo nextest run --no-tests=pass --no-run"
 
 [tasks.unsloppy]

@@ -15,8 +15,7 @@ async fn raw_socialblade(sb_cdp: SbCdp) -> Result<()> {
                 .locator("input[placeholder*=\"Search\"]")
                 .count()
                 .await
-                .map(|c| c > 0)
-                .unwrap_or(false)
+                .is_ok_and(|c| c > 0)
             {
                 page.solve_captcha().await?;
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.5)).await;
@@ -27,7 +26,7 @@ async fn raw_socialblade(sb_cdp: SbCdp) -> Result<()> {
                 .send_keys(channel_name)
                 .await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
-            page.locator(format!("a:contains(\"{}\")", channel_title))
+            page.locator(format!("a:contains(\"{channel_title}\")"))
                 .click()
                 .await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
@@ -39,17 +38,14 @@ async fn raw_socialblade(sb_cdp: SbCdp) -> Result<()> {
             let name = page.locator("h3").text().await?;
             let ch_name = name.split(' ').next_back().unwrap_or_default();
             let display_name = name.split(" @").next().unwrap_or(&name);
-            let link = format!("https://www.youtube.com/{}", ch_name);
-            println!(
-                "********** SocialBlade Stats for {}: **********",
-                display_name
-            );
-            println!(">>> (Link: {}) <<<", link);
+            let link = format!("https://www.youtube.com/{ch_name}");
+            println!("********** SocialBlade Stats for {display_name}: **********");
+            println!(">>> (Link: {link}) <<<");
             let text = page.locator("[class*=\"grid lg:hidden\"]").text().await?;
-            println!("{}", text);
+            println!("{text}");
             println!("********** SocialBlade Ranks: **********");
             let text_2 = page.locator("[class*=\"gap-3 flex-1\"]").text().await?;
-            println!("{}", text_2);
+            println!("{text_2}");
             for _i in 0..17 {
                 page.scroll(Scroll::By(6.0)).await?;
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.1)).await;

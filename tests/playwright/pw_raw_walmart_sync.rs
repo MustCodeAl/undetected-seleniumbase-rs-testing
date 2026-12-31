@@ -32,8 +32,7 @@ async fn raw_walmart_sync(sb_cdp: SbCdp) -> Result<()> {
                 .locator(pop_up)
                 .count()
                 .await
-                .map(|count| count > 0)
-                .unwrap_or(false);
+                .is_ok_and(|count| count > 0);
             if is_present {
                 page.locator(pop_up).click().await?;
             }
@@ -70,8 +69,8 @@ async fn raw_walmart_sync(sb_cdp: SbCdp) -> Result<()> {
                     let price_text = price_text.trim();
                     if !price_text.is_empty() {
                         let price_text = price_text
-                            .split("current price ")
-                            .last()
+                            .rsplit("current price ")
+                            .next()
                             .unwrap_or(price_text)
                             .replace('\n', " ");
                         println!("  ({price_text})");

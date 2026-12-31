@@ -33,9 +33,11 @@ variables:
   SB_HEADLESS: "true"
   SB_NO_SANDBOX: "true"
   DISPLAY: ":99"
-  MISE_VERSION: "v2026.12.0"
+  MISE_VERSION: "v2026.12.21"
   MISE_INSTALL_PATH: /usr/local/bin/mise
-  UNSLOPPY_VERSION: "v0.8.0"
+  UNSLOPPY_VERSION: "v0.10.1"
+  # Set to "1" to include live nowsecure.nl check (skipped by default on shared runner IPs).
+  RUN_NOWSECURE: "0"
 
 .rules_automatic:
   - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -135,7 +137,7 @@ unsloppy:
   script:
     - |
       if [ ! -x "$CI_PROJECT_DIR/.unsloppy-bin/bin/unsloppy" ] || ! "$CI_PROJECT_DIR/.unsloppy-bin/bin/unsloppy" --version | grep -q "${UNSLOPPY_VERSION#v}"; then
-        cargo install --git https://github.com/MustCodeAl/unsloppy.git --tag "$UNSLOPPY_VERSION" --locked --root "$CI_PROJECT_DIR/.unsloppy-bin" cli-app
+        cargo install --git https://github.com/MustCodeAl/unsloppy.git --tag "$UNSLOPPY_VERSION" --locked --root "$CI_PROJECT_DIR/.unsloppy-bin" unsloppy-cli
       fi
     - export PATH="$CI_PROJECT_DIR/.unsloppy-bin/bin:$PATH"
     - unsloppy --version
@@ -164,7 +166,12 @@ test:undetected:
   script:
     - mise exec -- cargo test --test platform_check -- --nocapture
     - mise exec -- cargo test --test raw_ipify -- --nocapture
-    - mise exec -- cargo test --test test_nowsecure -- --nocapture
+    - |
+      if [ "${RUN_NOWSECURE:-0}" = "1" ]; then
+        mise exec -- cargo test --test test_nowsecure -- --ignored --nocapture
+      else
+        echo "Skipping test_nowsecure (set RUN_NOWSECURE=1 to run)"
+      fi
     - mise exec -- cargo test --test test_turnstile -- --nocapture
     - mise exec -- cargo test --test test_recaptcha -- --nocapture
     - mise exec -- cargo test --test test_sannysoft -- --nocapture

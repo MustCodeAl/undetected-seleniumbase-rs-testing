@@ -34,18 +34,14 @@ async fn raw_bestwestern(sb_cdp: SbCdp) -> Result<()> {
             println!("Best Western Hotels in {location}:");
             let summary_details = page.locator("#summary-details-column").text().await?;
             let dates = summary_details
-                .split("DESTINATION")
-                .last()
+                .rsplit("DESTINATION")
+                .next()
                 .unwrap_or_default()
-                .to_owned();
-            let dates = dates
                 .split(" CHECK-OUT")
                 .next()
                 .unwrap_or_default()
-                .trim()
-                .to_owned()
-                + " CHECK-OUT";
-            let dates = dates.replace("  ", " ");
+                .trim();
+            let dates = format!("{dates} CHECK-OUT").replace("  ", " ");
             println!("(Dates: {dates})");
             let flip_cards = page.locator(".flipCard").all_waiting().await?;
             for (i, flip_card) in flip_cards.iter().enumerate() {

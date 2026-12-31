@@ -19,7 +19,7 @@ async fn raw_tiktok(sb_cdp: SbCdp) -> Result<()> {
                 .await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.3)).await;
             let text = page.locator("h2[data-e2e=\"user-bio\"]").text().await?;
-            println!("*** {}", text);
+            println!("*** {text}");
             page.locator("button:contains(\"Refresh\")")
                 .click_if_visible()
                 .await?;

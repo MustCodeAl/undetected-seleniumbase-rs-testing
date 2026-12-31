@@ -2,6 +2,8 @@
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
 //! without a window.
 
+use std::time::Duration;
+
 use seleniumbase_rs::testing::{Sb, SbCdp, rstest, sb, sb_cdp};
 use seleniumbase_rs::{Result, tokio};
 
@@ -10,11 +12,11 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_drag_and_drop_1(sb: Sb) -> Result<()> {
     sb.run(async |sb| {
         let url = "https://seleniumbase.io/other/drag_and_drop";
-        sb.uc_open_with_reconnect(url).await?;
+        Box::pin(sb.uc_open_with_reconnect(url)).await?;
         sb.assert_element_not_visible("#div1 img#drag1").await?;
         sb.drag_and_drop("#drag1", "#div1").await?;
         sb.assert_element("#div1 img#drag1").await?;
-        sb.sleep(1.0).await;
+        sb.sleep(Duration::from_secs(1)).await;
         Ok(())
     })
     .await

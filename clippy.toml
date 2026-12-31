@@ -1,0 +1,11 @@
+max-fn-params-bools = 0
+allow-unwrap-in-tests = false
+allow-expect-in-tests = true
+allow-print-in-tests = true
+
+doc-valid-idents = [
+    "DevTools", "WebSocket", "SeleniumBase", "WebDriver", "BiDi", "XPath", "JavaScript",
+    "ChromeDriver", "GitHub", "GitLab", "PyAutoGUI", "SocialBlade", "YouTube", "ChatGPT",
+    "Cloudflare", "hCaptcha", "reCAPTCHA", "CDP", "HAR", "PDF", "URL", "HTML",
+    "..",
+]

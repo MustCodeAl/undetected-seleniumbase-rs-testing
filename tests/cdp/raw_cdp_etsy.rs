@@ -21,8 +21,7 @@ async fn raw_cdp_etsy(sb_cdp: SbCdp) -> Result<()> {
                     .locator(search_box)
                     .count()
                     .await
-                    .map(|count| count > 0)
-                    .unwrap_or(false)
+                    .is_ok_and(|count| count > 0)
                 {
                     page.goto("https://www.etsy.com/").await?;
                     tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;

@@ -2,6 +2,8 @@
 //! when this file is in your crate's `tests/` folder; `SB_HEADLESS=true` runs it
 //! without a window.
 
+use std::time::Duration;
+
 use seleniumbase_rs::testing::{Sb, rstest, sb};
 use seleniumbase_rs::{Result, tokio};
 
@@ -9,13 +11,12 @@ use seleniumbase_rs::{Result, tokio};
 #[tokio::test]
 async fn uc_cdp_events(sb: Sb) -> Result<()> {
     sb.run(async |sb| {
-        sb.uc_open_with_reconnect("https://nowsecure.nl/#relax")
-            .await?;
+        Box::pin(sb.uc_open_with_reconnect("https://nowsecure.nl/#relax")).await?;
         sb.execute_cdp("Network.enable").await?;
         sb.solve_captcha().await?;
         sb.assert_element("h1").await?;
         sb.refresh().await?;
-        sb.sleep(1.0).await;
+        sb.sleep(Duration::from_secs(1)).await;
         Ok(())
     })
     .await

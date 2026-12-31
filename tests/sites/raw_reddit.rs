@@ -10,7 +10,7 @@ async fn raw_reddit(sb_cdp: SbCdp) -> Result<()> {
     sb_cdp
         .run(async |page| {
             let search = "reddit+scraper";
-            let url = format!("https://www.reddit.com/r/webscraping/search/?q={}", search);
+            let url = format!("https://www.reddit.com/r/webscraping/search/?q={search}");
             page.goto(&url).await?;
             page.solve_captcha().await?;
             let post_title = "[data-testid=\"post-title\"]";
@@ -20,10 +20,10 @@ async fn raw_reddit(sb_cdp: SbCdp) -> Result<()> {
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             }
             let posts = page.locator(post_title).all_waiting().await?;
-            println!("*** Reddit Posts for \"{}\":", search);
+            println!("*** Reddit Posts for \"{search}\":");
             for post in &posts {
                 let text = post.text().await?;
-                println!("* {}", text);
+                println!("* {text}");
             }
             page.screenshot().await?;
             Ok(())

@@ -16,8 +16,7 @@ async fn raw_priceline(sb_cdp: SbCdp) -> Result<()> {
                 .locator(input_selector)
                 .count()
                 .await
-                .map(|count| count > 0)
-                .unwrap_or(false);
+                .is_ok_and(|count| count > 0);
             if !is_present {
                 input_selector = "div.location-input input";
             }
@@ -37,8 +36,7 @@ async fn raw_priceline(sb_cdp: SbCdp) -> Result<()> {
                 .locator(calendar_close)
                 .count()
                 .await
-                .map(|count| count > 0)
-                .unwrap_or(false);
+                .is_ok_and(|count| count > 0);
             if !calendar_present {
                 calendar_close = "[data-mode=\"range\"] span.px-1";
             }
@@ -58,8 +56,8 @@ async fn raw_priceline(sb_cdp: SbCdp) -> Result<()> {
                 page.clone()
             };
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.8)).await;
-            for y in 1..9 {
-                page.scroll(Scroll::To((y * 200) as f64)).await?;
+            for y in 1_u16..9 {
+                page.scroll(Scroll::To(f64::from(y * 200))).await?;
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.4)).await;
             }
             let hotels = page

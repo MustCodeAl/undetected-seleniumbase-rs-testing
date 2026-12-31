@@ -65,9 +65,19 @@ async fn raw_southwest(sb_cdp: SbCdp) -> Result<()> {
                 .await?;
             for flight in &flights {
                 let text = flight.text().await?;
-                let departs = text.split("Departs").last().unwrap_or("").trim().to_owned();
+                let departs = text
+                    .rsplit("Departs")
+                    .next()
+                    .unwrap_or("")
+                    .trim()
+                    .to_owned();
                 let departs = format!("{}M", departs.split('M').next().unwrap_or("").trim());
-                let arrives = text.split("Arrives").last().unwrap_or("").trim().to_owned();
+                let arrives = text
+                    .rsplit("Arrives")
+                    .next()
+                    .unwrap_or("")
+                    .trim()
+                    .to_owned();
                 let arrives = format!("{}M", arrives.split('M').next().unwrap_or("").trim());
                 let stops = flight.locator(".flight-stops-badge").text().await?;
                 let duration = flight

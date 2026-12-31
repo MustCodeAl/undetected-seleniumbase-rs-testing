@@ -31,8 +31,8 @@ async fn test_multi_persona_pool() -> Result<()> {
         Ok::<(), seleniumbase_rs::SeleniumBaseError>(())
     });
 
-    t1.await.unwrap()?;
-    t2.await.unwrap()?;
+    t1.await.expect("persona task 1 panicked")?;
+    t2.await.expect("persona task 2 panicked")?;
 
     pool.close().await;
     Ok(())

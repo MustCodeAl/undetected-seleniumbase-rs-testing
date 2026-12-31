@@ -17,8 +17,7 @@ async fn raw_walmart(sb_cdp: SbCdp) -> Result<()> {
                 .locator(continue_button)
                 .count()
                 .await
-                .map(|c| c > 0)
-                .unwrap_or(false);
+                .is_ok_and(|c| c > 0);
             if is_present {
                 page.locator(continue_button).click().await?;
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.6)).await;
@@ -46,7 +45,7 @@ async fn raw_walmart(sb_cdp: SbCdp) -> Result<()> {
                     let description = item.locator("[data-automation-id=\"product-title\"]");
                     let description_text = description.text().await.unwrap_or_default();
                     if !description_text.is_empty()
-                        && !unique_item_text.iter().any(|seen| seen == &description_text)
+                        && !unique_item_text.contains(&description_text)
                     {
                         unique_item_text.push(description_text.clone());
                         println!("* {description_text}");
@@ -56,8 +55,8 @@ async fn raw_walmart(sb_cdp: SbCdp) -> Result<()> {
                             let price_text = text_3.trim();
                             if !price_text.is_empty() {
                                 let price_text = price_text
-                                    .split("current price ")
-                                    .last()
+                                    .rsplit("current price ")
+                                    .next()
                                     .unwrap_or(price_text);
                                 println!("  ({price_text})");
                             }

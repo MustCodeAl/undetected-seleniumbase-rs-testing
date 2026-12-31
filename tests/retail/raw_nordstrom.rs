@@ -17,14 +17,14 @@ async fn raw_nordstrom(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.8)).await;
             let search = "cocktail dresses for women teal";
             page.locator("input#keyword-search-input")
-                .send_keys(&format!("{}\n", search))
+                .send_keys(&format!("{search}\n"))
                 .await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.2)).await;
             for _step in 0..17 {
                 page.scroll(Scroll::By(16.0)).await?;
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.14)).await;
             }
-            println!("*** Nordstrom Search for \"{}\":", search);
+            println!("*** Nordstrom Search for \"{search}\":");
             let mut unique_item_text: Vec<String> = Vec::new();
             let items = page.locator("article").all_waiting().await?;
             for item in &items {
