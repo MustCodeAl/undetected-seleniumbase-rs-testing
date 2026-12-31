@@ -36,8 +36,10 @@ variables:
   MISE_VERSION: "v2026.12.21"
   MISE_INSTALL_PATH: /usr/local/bin/mise
   UNSLOPPY_VERSION: "v0.10.1"
-  # Set to "1" to include live nowsecure.nl check (skipped by default on shared runner IPs).
+  # Set to "1" to include IP-reputation-gated live checks (skipped by default on shared runner IPs).
   RUN_NOWSECURE: "0"
+  RUN_RECAPTCHA: "0"
+  RUN_GITLAB: "0"
 
 .rules_automatic:
   - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -173,12 +175,21 @@ test:undetected:
         echo "Skipping test_nowsecure (set RUN_NOWSECURE=1 to run)"
       fi
     - mise exec -- cargo test --test test_turnstile -- --nocapture
-    - mise exec -- cargo test --test test_recaptcha -- --nocapture
+    - |
+      if [ "${RUN_RECAPTCHA:-0}" = "1" ]; then
+        mise exec -- cargo test --test test_recaptcha -- --nocapture
+      else
+        echo "Skipping test_recaptcha (set RUN_RECAPTCHA=1 to run)"
+      fi
     - mise exec -- cargo test --test test_sannysoft -- --nocapture
-    - mise exec -- cargo test --test test_gitlab -- --nocapture
+    - |
+      if [ "${RUN_GITLAB:-0}" = "1" ]; then
+        mise exec -- cargo test --test test_gitlab -- --nocapture
+      else
+        echo "Skipping test_gitlab (set RUN_GITLAB=1 to run)"
+      fi
   artifacts:
     when: always
     expire_in: 1 week
     paths:
       - latest_logs/
-      - target/
