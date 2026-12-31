@@ -4,7 +4,7 @@
 
 use seleniumbase_rs::sb_cdp::Scroll;
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -47,13 +47,20 @@ async fn raw_cdp_etsy(sb_cdp: SbCdp) -> Result<()> {
                 let num = items.len();
                 println!("*** Etsy search for \"{search}\":");
                 println!("    (Results must contain \"{required_text}\")");
+                let mut matched = 0_usize;
                 for item in &items {
                     let text = item.text().await?;
                     if text.to_lowercase().contains(required_text) {
+                        matched += 1;
                         println!("* {text}");
                     }
                 }
-                println!("*** {num} total items found!");
+                println!("*** {num} total items found ({matched} matching)!");
+                if matched == 0 {
+                    return Err(SeleniumBaseError::assertion_failed(format!(
+                        "expected at least one Etsy result containing '{required_text}', found {num} total items"
+                    )));
+                }
                 let folder = "downloaded_files";
                 std::fs::create_dir_all(folder)?;
                 let file_name = "etsy_results.html";
@@ -75,10 +82,7 @@ async fn raw_cdp_etsy(sb_cdp: SbCdp) -> Result<()> {
                 Ok(())
             }
             .await;
-            if let Err(error) = &attempt {
-                println!("{error}");
-            }
-            Ok(())
+            attempt
         })
         .await
 }

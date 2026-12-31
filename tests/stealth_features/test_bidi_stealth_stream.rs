@@ -12,16 +12,27 @@ async fn test_bidi_stealth_stream(sb_cdp: SbCdp) -> Result<()> {
             let _: serde_json::Value = page.execute("Network.enable", json!({})).await?;
             let mut events = page.events();
 
-            page.goto("https://nowsecure.nl").await?;
+            page.goto("https://bot.sannysoft.com").await?;
 
-            if let Ok(Some(event)) =
-                tokio::time::timeout(tokio::time::Duration::from_secs(5), events.next()).await
-                && event.method.is_empty()
-            {
+            let event = tokio::time::timeout(tokio::time::Duration::from_secs(5), events.next())
+                .await
+                .map_err(|_| {
+                    SeleniumBaseError::assertion_failed("timed out waiting for a CDP network event")
+                })?
+                .ok_or_else(|| {
+                    SeleniumBaseError::assertion_failed(
+                        "CDP event stream ended without emitting an event",
+                    )
+                })?;
+            if event.method.is_empty() {
                 return Err(SeleniumBaseError::assertion_failed(
                     "CDP event method must not be empty",
                 ));
             }
+            page.locator("#webdriver-result")
+                .expect()
+                .to_contain_text("missing")
+                .await?;
 
             Ok(())
         })

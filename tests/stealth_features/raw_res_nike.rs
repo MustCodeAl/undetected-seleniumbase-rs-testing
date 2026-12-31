@@ -1,7 +1,10 @@
 //! Using CDP.network.RequestWillBeSent and CDP.network.ResponseReceived.
 
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -11,10 +14,13 @@ async fn raw_res_nike(sb_cdp: SbCdp) -> Result<()> {
             page.goto("https://www.nike.com/").await?;
             page.execute("Network.enable", serde_json::json!({}))
                 .await?;
+            let captured = Arc::new(AtomicUsize::new(0));
+            let captured_task = Arc::clone(&captured);
             let mut network_events = page.events();
-            tokio::spawn(async move {
+            let collector = tokio::spawn(async move {
                 while let Some(event) = network_events.next().await {
                     if event.method == "Network.requestWillBeSent" {
+                        captured_task.fetch_add(1, Ordering::Relaxed);
                         if let Some(url) = event
                             .params
                             .pointer("/request/url")
@@ -23,6 +29,7 @@ async fn raw_res_nike(sb_cdp: SbCdp) -> Result<()> {
                             println!("*** ==> RequestWillBeSent <== ***\n{url}");
                         }
                     } else if event.method == "Network.responseReceived" {
+                        captured_task.fetch_add(1, Ordering::Relaxed);
                         println!("*** ==> ResponseReceived <== ***\n{}", event.params);
                     }
                 }
@@ -41,9 +48,18 @@ async fn raw_res_nike(sb_cdp: SbCdp) -> Result<()> {
                 .locator("ul[data-testid*=\"products\"] figure .details")
                 .all_waiting()
                 .await?;
-            if !elements.is_empty() {
-                println!("**** Found results for \"{search}\": ****");
+            collector.abort();
+            if captured.load(Ordering::Relaxed) == 0 {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "expected at least one Nike network event",
+                ));
             }
+            if elements.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(format!(
+                    "expected at least one Nike product result for '{search}'"
+                )));
+            }
+            println!("**** Found results for \"{search}\": ****");
             for element in &elements {
                 let text = element.text().await?;
                 println!("* {text}");

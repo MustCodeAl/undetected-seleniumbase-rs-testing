@@ -4,7 +4,7 @@
 
 use seleniumbase_rs::sb_cdp::State;
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -22,16 +22,23 @@ async fn raw_seatgeek_sync(sb_cdp: SbCdp) -> Result<()> {
                 page.locator("li#active-result-item").click().await?;
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(4.2)).await;
                 println!("*** SeatGeek Search for \"{query}\":");
-                let items = page.locator("[data-testid=\"listing-item\"]");
-                let count = items.count().await.unwrap_or(0);
-                for _i in 0..count {}
+                let items = page
+                    .locator("[data-testid=\"listing-item\"]")
+                    .all_waiting()
+                    .await?;
+                if items.is_empty() {
+                    return Err(SeleniumBaseError::assertion_failed(format!(
+                        "expected at least one SeatGeek listing for '{query}'"
+                    )));
+                }
+                for item in &items {
+                    let text = item.text().await?;
+                    println!("* {text}");
+                }
                 Ok(())
             }
             .await;
-            if let Err(err) = &attempt {
-                println!("{err}");
-            }
-            Ok(())
+            attempt
         })
         .await
 }

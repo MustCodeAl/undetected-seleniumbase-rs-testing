@@ -4,7 +4,7 @@
 
 use seleniumbase_rs::sb_cdp::Key;
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -23,11 +23,6 @@ async fn raw_southwest(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
             page.locator("input#originationAirportCode").clear().await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.2)).await;
-            page.keyboard().type_text(" ").await?;
-            page.keyboard().press(Key::Enter).await?;
-            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.5)).await;
-            page.locator("input#originationAirportCode").click().await?;
-            tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.4)).await;
             page.keyboard().type_text(origin).await?;
             page.keyboard().press(Key::Enter).await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.4)).await;
@@ -51,45 +46,49 @@ async fn raw_southwest(sb_cdp: SbCdp) -> Result<()> {
                 .await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.5)).await;
             page.locator("button[aria-labelledby*=\"nearby-airport-drawer-\"]")
-                .click()
+                .click_if_visible()
                 .await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(4.0)).await;
             let day = page
-                .locator("[aria-current=\"true\"] span[class*=\"cal\"]")
+                .locator("[role=\"tab\"][aria-selected=\"true\"]")
                 .text()
-                .await?;
-            println!("**** Flights from {origin} to {destination} ****");
+                .await?
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ");
+            println!("**** Flights from {origin} to {destination} ({day}) ****");
             let flights = page
-                .locator("li.air-booking-select-detail")
+                .locator("[class*=\"flightOptionCard__\"]")
                 .all_waiting()
                 .await?;
+            if flights.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "expected at least one Southwest flight result",
+                ));
+            }
+            let mut printed = 0_usize;
             for flight in &flights {
-                let text = flight.text().await?;
-                let departs = text
-                    .rsplit("Departs")
-                    .next()
-                    .unwrap_or("")
-                    .trim()
-                    .to_owned();
-                let departs = format!("{}M", departs.split('M').next().unwrap_or("").trim());
-                let arrives = text
-                    .rsplit("Arrives")
-                    .next()
-                    .unwrap_or("")
-                    .trim()
-                    .to_owned();
-                let arrives = format!("{}M", arrives.split('M').next().unwrap_or("").trim());
-                let stops = flight.locator(".flight-stops-badge").text().await?;
-                let duration = flight
-                    .locator("[class*=\"flight-duration\"]")
+                let summary = flight
+                    .locator("button[class*=\"fareOption__\"] span[class*=\"hiddenFromScreen__\"]")
                     .text()
                     .await?;
-                let price = flight.locator("span.currency span[aria-hidden]");
+                let duration = flight
+                    .locator("[class*=\"flightDuration__\"]")
+                    .text()
+                    .await?;
+                let price =
+                    flight.locator("[class*=\"fareOption__\"] [class*=\"visibleAmount__\"]");
                 if price.count().await? == 0 {
                     continue;
                 }
                 let price = price.text().await?;
-                println!("* {day}, {departs} -> {arrives} ({stops}: {duration}) {price}");
+                printed += 1;
+                println!("* {day}: {summary} ({duration}) {price}");
+            }
+            if printed == 0 {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "expected at least one priced Southwest flight card",
+                ));
             }
             page.screenshot().await?;
             Ok(())

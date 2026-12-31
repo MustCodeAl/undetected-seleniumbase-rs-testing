@@ -19,14 +19,15 @@ async fn raw_planetmc_sync(sb_cdp: SbCdp) -> Result<()> {
                 page.locator("input[disabled]")
                     .wait_for(State::Absent)
                     .await?;
+                page.locator("input[name=\"login\"]")
+                    .expect()
+                    .to_be_visible()
+                    .await?;
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
                 Ok(())
             }
             .await;
-            if let Err(err) = &attempt {
-                println!("{err}");
-            }
-            Ok(())
+            attempt
         })
         .await
 }

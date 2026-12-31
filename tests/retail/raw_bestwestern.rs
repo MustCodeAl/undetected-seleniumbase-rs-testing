@@ -3,7 +3,7 @@
 //! without a window.
 
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -44,6 +44,11 @@ async fn raw_bestwestern(sb_cdp: SbCdp) -> Result<()> {
             let dates = format!("{dates} CHECK-OUT").replace("  ", " ");
             println!("(Dates: {dates})");
             let flip_cards = page.locator(".flipCard").all_waiting().await?;
+            if flip_cards.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(format!(
+                    "expected at least one Best Western hotel card for '{location}'"
+                )));
+            }
             for (i, flip_card) in flip_cards.iter().enumerate() {
                 let hotel = flip_card.locator(".hotelName");
                 let price = flip_card.locator(".priceSection");

@@ -4,7 +4,7 @@
 
 use seleniumbase_rs::sb_cdp::{Scroll, State};
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -76,6 +76,11 @@ async fn raw_walmart_sync(sb_cdp: SbCdp) -> Result<()> {
                         println!("  ({price_text})");
                     }
                 }
+            }
+            if unique_item.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(format!(
+                    "expected at least one Walmart product containing '{required_text}'"
+                )));
             }
             Ok(())
         })

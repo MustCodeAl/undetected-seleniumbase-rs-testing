@@ -4,7 +4,7 @@
 
 use seleniumbase_rs::sb_cdp::Scroll;
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -48,13 +48,15 @@ async fn raw_nordstrom_sync(sb_cdp: SbCdp) -> Result<()> {
                         println!("* {desc_text} ({price_text})");
                     }
                 }
+                if unique_item_text.is_empty() {
+                    return Err(SeleniumBaseError::assertion_failed(
+                        "expected at least one scraped Nordstrom product",
+                    ));
+                }
                 Ok(())
             }
             .await;
-            if let Err(err) = &attempt {
-                println!("{err}");
-            }
-            Ok(())
+            attempt
         })
         .await
 }

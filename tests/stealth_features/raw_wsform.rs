@@ -14,6 +14,8 @@ async fn raw_wsform(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
             page.solve_captcha().await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
+            page.locator("h1").expect().to_be_visible().await?;
+            page.locator("form").expect().to_be_visible().await?;
             page.screenshot().await?;
             Ok(())
         })
