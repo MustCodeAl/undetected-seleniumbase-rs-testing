@@ -1,7 +1,7 @@
 //! Host operating system and CPU architecture inspection during browser runs.
 
 use seleniumbase_rs::testing::{Sb, rstest, sb};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 use std::env::consts::{ARCH, FAMILY, OS};
 
 #[rstest]
@@ -14,9 +14,21 @@ async fn platform_check(sb: Sb) -> Result<()> {
             family = FAMILY,
             "host platform constants"
         );
-        assert!(!OS.is_empty(), "OS constant must not be empty");
-        assert!(!ARCH.is_empty(), "ARCH constant must not be empty");
-        assert!(!FAMILY.is_empty(), "FAMILY constant must not be empty");
+        if OS.is_empty() {
+            return Err(SeleniumBaseError::assertion_failed(
+                "OS constant must not be empty",
+            ));
+        }
+        if ARCH.is_empty() {
+            return Err(SeleniumBaseError::assertion_failed(
+                "ARCH constant must not be empty",
+            ));
+        }
+        if FAMILY.is_empty() {
+            return Err(SeleniumBaseError::assertion_failed(
+                "FAMILY constant must not be empty",
+            ));
+        }
 
         sb.open("data:text/html,<!doctype html><title>Platform</title><h1 id=\"host\">Ready</h1>")
             .await?;

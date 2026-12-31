@@ -16,35 +16,11 @@ async fn raw_indeed(sb_cdp: SbCdp) -> Result<()> {
             page.solve_captcha().await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             let search_box = "input#company-search";
-            if !page
-                .locator(search_box)
-                .count()
-                .await
-                .map(|c| c > 0)
-                .unwrap_or(false)
-            {
-                page.solve_captcha().await?;
-                tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
-            }
-            if !page
-                .locator(search_box)
-                .count()
-                .await
-                .map(|c| c > 0)
-                .unwrap_or(false)
-            {
-                page.solve_captcha().await?;
-                tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
-            }
-            if !page
-                .locator(search_box)
-                .count()
-                .await
-                .map(|c| c > 0)
-                .unwrap_or(false)
-            {
-                page.solve_captcha().await?;
-                tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
+            for _ in 0..3 {
+                if !page.locator(search_box).count().await.is_ok_and(|c| c > 0) {
+                    page.solve_captcha().await?;
+                    tokio::time::sleep(tokio::time::Duration::from_secs_f64(3.0)).await;
+                }
             }
             let company = "NASA Jet Propulsion Laboratory";
             let attempt: Result<()> = async {
@@ -66,13 +42,7 @@ async fn raw_indeed(sb_cdp: SbCdp) -> Result<()> {
                 .await?;
             let name_header = "div[itemprop=\"name\"]";
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;
-            if !page
-                .locator(name_header)
-                .count()
-                .await
-                .map(|c| c > 0)
-                .unwrap_or(false)
-            {
+            if !page.locator(name_header).count().await.is_ok_and(|c| c > 0) {
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
                 page.solve_captcha().await?;
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(1.0)).await;

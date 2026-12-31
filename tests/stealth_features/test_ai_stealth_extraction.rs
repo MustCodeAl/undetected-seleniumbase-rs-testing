@@ -1,7 +1,7 @@
 //! Unique test for seleniumbase-rs: Page content extraction on protected pages.
 
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 #[rstest]
 #[tokio::test]
@@ -11,11 +11,17 @@ async fn test_ai_stealth_extraction(sb_cdp: SbCdp) -> Result<()> {
             page.goto("https://bot.sannysoft.com").await?;
 
             let html = page.content().await?;
-            assert!(!html.is_empty(), "Extracted content must not be empty");
-            assert!(
-                html.contains("Sannysoft") || html.contains("webdriver") || html.contains("Test"),
-                "Content should contain page headers"
-            );
+            if html.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "Extracted content must not be empty",
+                ));
+            }
+            if !(html.contains("Sannysoft") || html.contains("webdriver") || html.contains("Test"))
+            {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "Content should contain page headers",
+                ));
+            }
 
             Ok(())
         })

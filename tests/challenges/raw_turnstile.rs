@@ -10,7 +10,7 @@ use seleniumbase_rs::{Result, tokio};
 async fn raw_turnstile(sb: Sb) -> Result<()> {
     sb.run(async |sb| {
         let url = "https://seleniumbase.io/apps/turnstile";
-        sb.uc_open_with_reconnect(url).await?;
+        Box::pin(sb.uc_open_with_reconnect(url)).await?;
         sb.solve_captcha().await?;
         sb.assert_element("img#captcha-success").await?;
         sb.set_messenger_theme(seleniumbase_rs::sb_cdp::MessengerLocation::TopLeft)

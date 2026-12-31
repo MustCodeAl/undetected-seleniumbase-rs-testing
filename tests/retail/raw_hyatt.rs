@@ -39,12 +39,12 @@ async fn raw_hyatt(sb_cdp: SbCdp) -> Result<()> {
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(5.5)).await;
             let card_info = "div[data-booking-status=\"BOOKABLE\"] [class*=\"HotelCard_info\"]";
             let hotels = page.locator(card_info).all_waiting().await?;
-            println!("Hyatt Hotels in {}:", location);
+            println!("Hyatt Hotels in {location}:");
             let text = page
                 .locator("span[class*=\"summary_destination\"]")
                 .text()
                 .await?;
-            println!("({})", text);
+            println!("({text})");
             if hotels.is_empty() {
                 println!("No availability over the selected dates!");
             }

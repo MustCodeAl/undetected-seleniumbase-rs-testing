@@ -18,7 +18,7 @@ async fn raw_nordstrom_sync(sb_cdp: SbCdp) -> Result<()> {
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(0.8)).await;
                 let search = "cocktail dresses for women teal";
                 page.locator("input#keyword-search-input")
-                    .send_keys(&format!("{}\n", search))
+                    .send_keys(&format!("{search}\n"))
                     .await?;
                 tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.2)).await;
                 for _i in 0..17 {

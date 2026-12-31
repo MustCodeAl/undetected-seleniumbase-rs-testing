@@ -2,7 +2,7 @@
 
 use seleniumbase_rs::sb_cdp::State;
 use seleniumbase_rs::testing::{SbCdp, rstest, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 
 fn has_configured_proxy() -> bool {
     std::env::var("SB_PROXY")
@@ -40,7 +40,11 @@ async fn raw_chatgpt_gha(sb_cdp: SbCdp) -> Result<()> {
                 .await;
             let soup = chat.text().await?.trim().replace("\n\n\n", "\n\n");
             tracing::info!(response = %soup, "received assistant response");
-            assert!(!soup.is_empty(), "assistant response must not be empty");
+            if soup.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "assistant response must not be empty",
+                ));
+            }
             page.screenshot().await?;
             Ok(())
         })

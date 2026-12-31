@@ -1,7 +1,7 @@
 //! CI IP inspection across WebDriver and Pure CDP engines with optional proxy configuration.
 
 use seleniumbase_rs::testing::{Sb, SbCdp, rstest, sb, sb_cdp};
-use seleniumbase_rs::{Result, tokio};
+use seleniumbase_rs::{Result, SeleniumBaseError, tokio};
 use std::net::IpAddr;
 
 fn configured_proxy() -> Option<String> {
@@ -21,11 +21,16 @@ async fn raw_ipify_gha_1(sb: Sb) -> Result<()> {
         let body = sb.text("body").await?;
         let ip = body.trim();
         tracing::info!(ip = %ip, "direct WebDriver IP from ipify");
-        assert!(!source.is_empty(), "page source must not be empty");
-        assert!(
-            ip.parse::<IpAddr>().is_ok(),
-            "expected valid IP address from ipify, got: {ip}"
-        );
+        if source.is_empty() {
+            return Err(SeleniumBaseError::assertion_failed(
+                "page source must not be empty",
+            ));
+        }
+        if ip.parse::<IpAddr>().is_err() {
+            return Err(SeleniumBaseError::assertion_failed(format!(
+                "expected valid IP address from ipify, got: {ip}"
+            )));
+        }
         Ok(())
     })
     .await
@@ -45,11 +50,16 @@ async fn raw_ipify_gha_2(sb: Sb) -> Result<()> {
         let body = sb.text("body").await?;
         let ip = body.trim();
         tracing::info!(ip = %ip, proxy_configured = proxy_present, "WebDriver IP from ipify");
-        assert!(!source.is_empty(), "page source must not be empty");
-        assert!(
-            ip.parse::<IpAddr>().is_ok(),
-            "expected valid IP address from ipify, got: {ip}"
-        );
+        if source.is_empty() {
+            return Err(SeleniumBaseError::assertion_failed(
+                "page source must not be empty",
+            ));
+        }
+        if ip.parse::<IpAddr>().is_err() {
+            return Err(SeleniumBaseError::assertion_failed(format!(
+                "expected valid IP address from ipify, got: {ip}"
+            )));
+        }
         Ok(())
     })
     .await
@@ -70,11 +80,16 @@ async fn raw_ipify_gha_3(sb_cdp: SbCdp) -> Result<()> {
             let body = page.locator("body").text().await?;
             let ip = body.trim();
             tracing::info!(ip = %ip, proxy_configured = proxy_present, "Pure CDP IP from ipify");
-            assert!(!content.is_empty(), "page content must not be empty");
-            assert!(
-                ip.parse::<IpAddr>().is_ok(),
-                "expected valid IP address from ipify, got: {ip}"
-            );
+            if content.is_empty() {
+                return Err(SeleniumBaseError::assertion_failed(
+                    "page content must not be empty",
+                ));
+            }
+            if ip.parse::<IpAddr>().is_err() {
+                return Err(SeleniumBaseError::assertion_failed(format!(
+                    "expected valid IP address from ipify, got: {ip}"
+                )));
+            }
             Ok(())
         })
         .await

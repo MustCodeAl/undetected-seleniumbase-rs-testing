@@ -1716,8 +1716,8 @@ dependencies = [
 
 [[package]]
 name = "seleniumbase-rs"
-version = "0.17.7"
-source = "git+https://github.com/MustCodeAl/seleniumbase-rs?branch=main#bce874b6888536b8d3995b77a54fd95abce434d7"
+version = "0.20.0"
+source = "git+https://github.com/MustCodeAl/seleniumbase-rs?rev=bb73c6e5280826cdf484a7fd0fc6cb501fa0dcc3#bb73c6e5280826cdf484a7fd0fc6cb501fa0dcc3"
 dependencies = [
  "anstream",
  "argon2",
@@ -1740,6 +1740,8 @@ dependencies = [
  "rstest",
  "rustls",
  "scraper",
+ "seleniumbase-rs-cert-trust",
+ "seleniumbase-rs-converter",
  "serde",
  "serde_json",
  "stack-allocator",
@@ -1757,6 +1759,21 @@ dependencies = [
  "which",
  "zeroize",
  "zip",
+]
+
+[[package]]
+name = "seleniumbase-rs-cert-trust"
+version = "0.20.0"
+source = "git+https://github.com/MustCodeAl/seleniumbase-rs-plugins?rev=e520df135d2c763d5f0d9d2af26033b067ae06b1#e520df135d2c763d5f0d9d2af26033b067ae06b1"
+
+[[package]]
+name = "seleniumbase-rs-converter"
+version = "0.20.0"
+source = "git+https://github.com/MustCodeAl/seleniumbase-rs?rev=bb73c6e5280826cdf484a7fd0fc6cb501fa0dcc3#bb73c6e5280826cdf484a7fd0fc6cb501fa0dcc3"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror",
 ]
 
 [[package]]

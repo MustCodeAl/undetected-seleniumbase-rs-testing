@@ -21,7 +21,7 @@ async fn raw_upwork_cdp_mode(sb_cdp: SbCdp) -> Result<()> {
                 .await?;
             tokio::time::sleep(tokio::time::Duration::from_secs_f64(2.0)).await;
             let text = page.locator("[data-test=\"JobsList\"]").text().await?;
-            println!("{}", text);
+            println!("{text}");
             page.screenshot().await?;
             Ok(())
         })
